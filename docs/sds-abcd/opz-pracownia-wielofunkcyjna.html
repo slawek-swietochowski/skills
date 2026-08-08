@@ -1,0 +1,1709 @@
+<title>OPZ — Pracownia wielofunkcyjna ŚDS typu ABCD</title>
+
+<style>
+  /* ============================================================
+     Palette — "zieleń urzędowa": pine ink on a paper with a faint
+     green cast; ochre reserved exclusively for caution / verify.
+     ============================================================ */
+  :root {
+    --paper:      #fbfcfa;
+    --surface:    #f0f3f0;
+    --surface-2:  #e6ebe6;
+    --ink:        #16211c;
+    --ink-2:      #4c5a53;
+    --ink-3:      #77857d;
+    --accent:     #2c5c4c;
+    --accent-ink: #ffffff;
+    --accent-wash:#e3ece7;
+    --ochre:      #7d5210;
+    --ochre-wash: #f6efe2;
+    --rule:       #ccd4ce;
+    --rule-soft:  #e0e6e1;
+    --shadow:     0 1px 0 rgba(22,33,28,.06);
+
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+    --rail: 74ch;
+    --rail-wide: 1180px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #12160f;
+      --surface:    #1a1f1b;
+      --surface-2:  #222925;
+      --ink:        #e7ece7;
+      --ink-2:      #a3b0a8;
+      --ink-3:      #7d8b83;
+      --accent:     #82bda4;
+      --accent-ink: #10201a;
+      --accent-wash:#1e2c26;
+      --ochre:      #d7a862;
+      --ochre-wash: #2a2418;
+      --rule:       #333c37;
+      --rule-soft:  #262e29;
+      --shadow:     0 1px 0 rgba(0,0,0,.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper:      #12160f;
+    --surface:    #1a1f1b;
+    --surface-2:  #222925;
+    --ink:        #e7ece7;
+    --ink-2:      #a3b0a8;
+    --ink-3:      #7d8b83;
+    --accent:     #82bda4;
+    --accent-ink: #10201a;
+    --accent-wash:#1e2c26;
+    --ochre:      #d7a862;
+    --ochre-wash: #2a2418;
+    --rule:       #333c37;
+    --rule-soft:  #262e29;
+    --shadow:     0 1px 0 rgba(0,0,0,.4);
+  }
+
+  /* ---------- base ---------- */
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.62;
+    margin: 0;
+    padding: 0 24px 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .doc { max-width: var(--rail-wide); margin: 0 auto; }
+
+  /* every direct block of a section sits on the narrow rail;
+     .bleed opts back out to the wide rail for tables */
+  .rail { max-width: var(--rail); }
+
+  p { margin: 0 0 1em; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  strong { font-weight: 700; }
+  em.term { font-style: normal; font-weight: 700; color: var(--accent); }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    padding: 26px 0 30px;
+    margin-bottom: 40px;
+  }
+  .masthead .kicker {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4.4vw, 43px);
+    line-height: 1.14;
+    font-weight: 400;
+    letter-spacing: -.012em;
+    text-wrap: balance;
+    margin: 0 0 10px;
+    max-width: 22ch;
+  }
+  .masthead .subtitle {
+    font-family: var(--serif);
+    font-size: clamp(17px, 2.1vw, 21px);
+    color: var(--ink-2);
+    font-style: italic;
+    margin: 0;
+    max-width: 46ch;
+  }
+
+  /* ---------- metryka ---------- */
+  .metryka {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 1px;
+    background: var(--rule-soft);
+    border: 1px solid var(--rule-soft);
+    margin: 34px 0 44px;
+  }
+  .metryka > div { background: var(--paper); padding: 13px 16px; }
+  .metryka dt {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 5px;
+  }
+  .metryka dd {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .metryka dd .mono { font-family: var(--mono); font-size: 13.5px; }
+
+  /* ---------- table of contents ---------- */
+  nav.toc {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 22px 26px 24px;
+    margin: 0 0 56px;
+  }
+  nav.toc h2 {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin: 0 0 14px;
+  }
+  nav.toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 44px;
+    font-family: var(--sans);
+    font-size: 14.5px;
+  }
+  nav.toc li { break-inside: avoid; margin: 0 0 7px; display: flex; gap: 10px; }
+  nav.toc li .num {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    flex: 0 0 30px;
+    padding-top: 1px;
+  }
+  nav.toc a { text-decoration: none; color: var(--ink); }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 720px) { nav.toc ol { columns: 1; } }
+
+  /* ---------- sections ---------- */
+  section { margin: 0 0 54px; scroll-margin-top: 24px; }
+
+  h2.klauzula {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    align-items: baseline;
+    gap: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(21px, 2.7vw, 27px);
+    line-height: 1.25;
+    letter-spacing: -.008em;
+    text-wrap: balance;
+    margin: 0 0 20px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--rule);
+  }
+  h2.klauzula .sig {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: .02em;
+  }
+  @media (max-width: 640px) {
+    h2.klauzula { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 34px 0 12px;
+  }
+
+  /* body lists */
+  .rail ul, .rail ol.lettered { padding-left: 1.35em; margin: 0 0 1.1em; }
+  .rail li { margin-bottom: .5em; }
+  ol.lettered { list-style: lower-alpha; }
+
+  /* definition-style requirement list */
+  dl.wymog { margin: 0 0 1.3em; }
+  dl.wymog dt {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 16px 0 4px;
+  }
+  dl.wymog dd { margin: 0; color: var(--ink-2); font-size: 16.5px; }
+
+  /* ---------- tables ---------- */
+  .bleed { max-width: none; margin: 20px 0 12px; }
+  .scroller {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    padding: 0 0 9px;
+  }
+  caption .cpv {
+    font-family: var(--mono);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-3);
+    display: block;
+    margin-top: 4px;
+    font-size: 11.5px;
+  }
+  thead th {
+    background: var(--accent-wash);
+    color: var(--ink);
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+
+  td.kod { font-family: var(--mono); font-size: 12.5px; color: var(--accent); white-space: nowrap; }
+  td.przedmiot { min-width: 300px; }
+  td.przedmiot .nazwa { font-weight: 700; display: block; margin-bottom: 3px; color: var(--ink); }
+  td.przedmiot .param { color: var(--ink-2); font-size: 12.8px; line-height: 1.5; display: block; }
+  td.normy { min-width: 210px; font-size: 12.4px; color: var(--ink-2); }
+  td.normy .n { font-family: var(--mono); font-size: 11.8px; color: var(--ink); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.jm { text-align: center; color: var(--ink-2); white-space: nowrap; }
+  tfoot td {
+    padding: 11px 12px;
+    border-top: 2px solid var(--accent);
+    font-weight: 700;
+    background: var(--surface);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- callouts ---------- */
+  .nota, .uwaga {
+    padding: 16px 20px;
+    margin: 22px 0;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.58;
+  }
+  .nota { background: var(--accent-wash); border-left: 3px solid var(--accent); color: var(--ink); }
+  .uwaga { background: var(--ochre-wash); border-left: 3px solid var(--ochre); color: var(--ink); }
+  .nota .label, .uwaga .label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+  .nota .label { color: var(--accent); }
+  .uwaga .label { color: var(--ochre); }
+  .nota p:last-child, .uwaga p:last-child { margin-bottom: 0; }
+  .nota p, .uwaga p { margin-bottom: .7em; }
+
+  /* ---------- legal citation block ---------- */
+  ol.akty { list-style: none; counter-reset: akt; margin: 0; padding: 0; }
+  ol.akty li {
+    counter-increment: akt;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 6px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: 16px;
+  }
+  ol.akty li::before {
+    content: counter(akt) ".";
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    padding-top: 4px;
+  }
+  ol.akty .tytul { display: block; }
+  ol.akty .sygn {
+    display: block;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-3);
+    margin-top: 3px;
+  }
+  ol.akty .rola {
+    display: block;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: var(--ink-2);
+    margin-top: 5px;
+  }
+
+  /* ---------- budget bars ---------- */
+  .budzet { margin: 22px 0 8px; }
+  .budzet .wiersz {
+    display: grid;
+    grid-template-columns: 1fr 108px;
+    gap: 14px;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .budzet .etykieta { font-family: var(--sans); font-size: 14px; }
+  .budzet .tor { display: block; height: 5px; background: var(--surface-2); margin-top: 6px; }
+  .budzet .tor i { display: block; height: 5px; background: var(--accent); }
+  .budzet .tor.rezerwa i { background: var(--ochre); }
+  .budzet .kwota {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .budzet .suma { border-bottom: none; border-top: 2px solid var(--accent); margin-top: 4px; padding-top: 12px; }
+  .budzet .suma .etykieta { font-weight: 700; }
+  .budzet .suma .kwota { font-weight: 700; }
+
+  /* ---------- kryteria ---------- */
+  .kryteria { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; background: var(--rule-soft); border: 1px solid var(--rule-soft); margin: 20px 0; }
+  .kryteria > div { background: var(--paper); padding: 18px; }
+  .kryteria .waga { font-family: var(--mono); font-size: 27px; color: var(--accent); display: block; line-height: 1; margin-bottom: 9px; font-variant-numeric: tabular-nums; }
+  .kryteria .nazwa { font-family: var(--sans); font-size: 14px; font-weight: 700; display: block; margin-bottom: 6px; }
+  .kryteria .opis { font-family: var(--sans); font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+
+  /* ---------- footer ---------- */
+  footer.stopka {
+    border-top: 1px solid var(--rule);
+    margin-top: 64px;
+    padding-top: 22px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-3);
+    line-height: 1.6;
+  }
+  .podpisy { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; margin: 40px 0 20px; }
+  .podpisy div { border-top: 1px solid var(--rule); padding-top: 9px; font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  @media print {
+    body { background: #fff; color: #000; font-size: 10.5pt; padding: 0; }
+    nav.toc { break-after: page; }
+    section { break-inside: auto; }
+    h2.klauzula { break-after: avoid; }
+    table { break-inside: auto; font-size: 8.5pt; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; }
+    .scroller { overflow: visible; }
+  }
+</style>
+
+<div class="doc">
+
+  <header class="masthead">
+    <p class="kicker">Załącznik nr 1 do SWZ · Opis przedmiotu zamówienia</p>
+    <h1>Wyposażenie pracowni wielofunkcyjnej Środowiskowego Domu Samopomocy typu ABCD</h1>
+    <p class="subtitle">Dokumentacja przygotowawcza dla gminy — do wszczęcia postępowania o udzielenie zamówienia publicznego na dostawę wraz z montażem i instruktażem.</p>
+  </header>
+
+  <dl class="metryka">
+    <div><dt>Oznaczenie dokumentu</dt><dd class="mono">OPZ / ŚDS-ABCD / PW-01</dd></div>
+    <div><dt>Typ domu</dt><dd>ABCD — dom łączony<br>(§ 3 rozporządzenia o ŚDS)</dd></div>
+    <div><dt>Pomieszczenie</dt><dd>Pracownia wielofunkcyjna<br>ok. 45 m², 10–12 osób jednocześnie</dd></div>
+    <div><dt>Wartość szacunkowa netto</dt><dd class="mono">139 080,00 zł<br><span style="color:var(--ink-3)">+ opcja 29 950,00 zł</span></dd></div>
+    <div><dt>Wartość brutto (VAT 23 %)</dt><dd class="mono">171 068,40 zł<br><span style="color:var(--ink-3)">maks. 207 906,90 zł z opcją</span></dd></div>
+    <div><dt>Budżet całkowity ośrodka</dt><dd class="mono">500 000,00 zł brutto</dd></div>
+    <div><dt>Tryb sugerowany</dt><dd>Tryb podstawowy bez negocjacji<br>(art. 275 pkt 1 PZP)</dd></div>
+    <div><dt>Pozycji w specyfikacji</dt><dd class="mono">63 pozycje w 9 grupach</dd></div>
+  </dl>
+
+  <nav class="toc" aria-label="Spis treści">
+    <h2>Spis treści</h2>
+    <ol>
+      <li><span class="num">§ 1</span><a href="#s1">Zamawiający i przedmiot zamówienia</a></li>
+      <li><span class="num">§ 2</span><a href="#s2">Podstawa prawna opracowania</a></li>
+      <li><span class="num">§ 3</span><a href="#s3">Założenia funkcjonalne pracowni</a></li>
+      <li><span class="num">§ 4</span><a href="#s4">Wymagania ogólne dla całości dostawy</a></li>
+      <li><span class="num">§ 5</span><a href="#s5">Normy, certyfikaty i dokumenty potwierdzające</a></li>
+      <li><span class="num">§ 6</span><a href="#s6">Klauzula równoważności</a></li>
+      <li><span class="num">§ 7</span><a href="#s7">Wymagania w zakresie dostępności</a></li>
+      <li><span class="num">§ 8</span><a href="#s8">Szczegółowa specyfikacja — grupy A–I</a></li>
+      <li><span class="num">§ 9</span><a href="#s9">Zakres objęty prawem opcji</a></li>
+      <li><span class="num">§ 10</span><a href="#s10">Zestawienie wartości szacunkowej</a></li>
+      <li><span class="num">§ 11</span><a href="#s11">Miejsce zamówienia w budżecie 500 000 zł</a></li>
+      <li><span class="num">§ 12</span><a href="#s12">Dostawa, montaż i odbiór</a></li>
+      <li><span class="num">§ 13</span><a href="#s13">Gwarancja i serwis</a></li>
+      <li><span class="num">§ 14</span><a href="#s14">Kryteria oceny ofert</a></li>
+      <li><span class="num">§ 15</span><a href="#s15">Dokumenty wymagane przy odbiorze</a></li>
+      <li><span class="num">§ 16</span><a href="#s16">Uwagi metodyczne dla zamawiającego</a></li>
+    </ol>
+  </nav>
+
+  <!-- ================= § 1 ================= -->
+  <section id="s1">
+    <h2 class="klauzula"><span class="sig">§ 1</span><span>Zamawiający i przedmiot zamówienia</span></h2>
+    <div class="rail">
+      <p><strong>1.1.</strong> Zamawiającym jest gmina [nazwa gminy], reprezentowana przez [Wójta / Burmistrza / Prezydenta], działająca na potrzeby tworzonego Środowiskowego Domu Samopomocy typu ABCD w [miejscowość, adres].</p>
+      <p><strong>1.2.</strong> Przedmiotem zamówienia jest <strong>dostawa, wniesienie, montaż, ustawienie i uruchomienie fabrycznie nowego wyposażenia pracowni wielofunkcyjnej</strong> wraz z instruktażem stanowiskowym dla personelu oraz odbiorem opakowań do zagospodarowania.</p>
+      <p><strong>1.3.</strong> Zamówienie obejmuje meble, sprzęt terapeutyczny, sprzęt teleinformatyczny i multimedialny, pomoce dydaktyczne i terapeutyczne, wyposażenie użytkowe dnia codziennego, wyposażenie bezpieczeństwa oraz doposażenie wnętrza — w zakresie i ilościach określonych w <a href="#s8">§ 8</a>.</p>
+      <p><strong>1.4.</strong> Zamówienie nie obejmuje robót budowlanych, instalacyjnych ani wykończeniowych. Prace przygotowawcze (doprowadzenie wody i kanalizacji do stanowiska zlewozmywaka, obwody elektryczne dedykowane, wentylacja mechaniczna stanowiska ceramicznego, przygotowanie podłoża pod wykładzinę) stanowią przedmiot odrębnego postępowania i muszą zostać zakończone przed terminem dostawy.</p>
+      <p><strong>1.5.</strong> Wszystkie dostarczone wyroby muszą być fabrycznie nowe, nieużywane, nieregenerowane, wolne od wad fizycznych i prawnych, wyprodukowane nie wcześniej niż 12 miesięcy przed datą dostawy, pochodzące z oficjalnego kanału dystrybucji producenta na terytorium Rzeczypospolitej Polskiej.</p>
+    </div>
+  </section>
+
+  <!-- ================= § 2 ================= -->
+  <section id="s2">
+    <h2 class="klauzula"><span class="sig">§ 2</span><span>Podstawa prawna opracowania</span></h2>
+    <div class="rail">
+      <p>Specyfikację sporządzono w oparciu o niżej wymienione akty prawne. Zamawiający zobowiązany jest zweryfikować aktualność publikatorów na dzień wszczęcia postępowania.</p>
+      <ol class="akty">
+        <li>
+          <span>
+            <span class="tytul">Ustawa o pomocy społecznej</span>
+            <span class="sygn">ustawa z dnia 12 marca 2004 r., art. 51–51c (ośrodki wsparcia, ŚDS, dotacja wojewody na utworzenie i prowadzenie)</span>
+            <span class="rola">Podstawa utworzenia ośrodka i źródło finansowania wyposażenia.</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <span class="tytul">Rozporządzenie Ministra Pracy i Polityki Społecznej w sprawie środowiskowych domów samopomocy</span>
+            <span class="sygn">rozporządzenie z dnia 9 grudnia 2010 r., z późn. zm. (m.in. nowelizacja z 2020 r. wprowadzająca typ D)</span>
+            <span class="rola">Określa typy domów (A, B, C, D), katalog obowiązkowych usług — treningi funkcjonowania w życiu codziennym, terapia zajęciowa i ruchowa, poradnictwo — oraz standard pomieszczeń. To ono wyznacza, co w pracowni <em>musi</em> się znaleźć.</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <span class="tytul">Prawo zamówień publicznych</span>
+            <span class="sygn">ustawa z dnia 11 września 2019 r., w szczególności art. 99 (opis przedmiotu zamówienia), art. 100 (dostępność), art. 101 (normy), art. 104–107 (etykiety, certyfikaty, sprawozdania z badań), art. 441 (prawo opcji), art. 246 ust. 2 i art. 239–247 (kryteria oceny ofert)</span>
+            <span class="rola">Wyznacza sposób opisania przedmiotu zamówienia i granice dopuszczalnych wymagań.</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <span class="tytul">Ustawa o zapewnianiu dostępności osobom ze szczególnymi potrzebami</span>
+            <span class="sygn">ustawa z dnia 19 lipca 2019 r., art. 6 — dostępność architektoniczna, cyfrowa oraz informacyjno-komunikacyjna</span>
+            <span class="rola">Źródło wymagań z <a href="#s7">§ 7</a>; dla ŚDS ma charakter bezwzględnie wiążący.</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <span class="tytul">Rozporządzenie Ministra Infrastruktury w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie</span>
+            <span class="sygn">rozporządzenie z dnia 12 kwietnia 2002 r., z późn. zm.</span>
+            <span class="rola">Warunki dla pomieszczeń, oświetlenia i dróg ewakuacyjnych, do których musi się dostosować rozmieszczenie mebli.</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <span class="tytul">Rozporządzenie Ministra Pracy i Polityki Socjalnej w sprawie ogólnych przepisów bezpieczeństwa i higieny pracy</span>
+            <span class="sygn">rozporządzenie z dnia 26 września 1997 r., z późn. zm.; a dla stanowisk z monitorami ekranowymi — rozporządzenie z dnia 1 grudnia 1998 r. w brzmieniu znowelizowanym w 2023 r.</span>
+            <span class="rola">Wymagania ergonomiczne dla stanowisk personelu i stanowisk komputerowych.</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <span class="tytul">Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2017/745 w sprawie wyrobów medycznych (MDR) oraz ustawa o wyrobach medycznych z dnia 7 kwietnia 2022 r.</span>
+            <span class="sygn">stosuje się do pozycji kwalifikowanych jako wyroby medyczne lub wyposażenie wyrobów medycznych</span>
+            <span class="rola">Przesądza o wymaganej dokumentacji i o możliwej obniżonej stawce VAT dla części pozycji rehabilitacyjnych.</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <span class="tytul">Rozporządzenie (WE) nr 1935/2004 w sprawie materiałów przeznaczonych do kontaktu z żywnością oraz rozporządzenie (WE) nr 1907/2006 (REACH)</span>
+            <span class="sygn">wraz z aktami wykonawczymi</span>
+            <span class="rola">Wymagania dla naczyń, blatów roboczych, mas plastycznych, farb i klejów.</span>
+          </span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= § 3 ================= -->
+  <section id="s3">
+    <h2 class="klauzula"><span class="sig">§ 3</span><span>Założenia funkcjonalne pracowni</span></h2>
+    <div class="rail">
+      <p><strong>3.1.</strong> Pracownia wielofunkcyjna jest podstawowym pomieszczeniem terapii zajęciowej ośrodka. W domu typu ABCD obsługuje jednocześnie uczestników o bardzo zróżnicowanych potrzebach, co przesądza o wymaganiach dla wyposażenia:</p>
+      <dl class="wymog">
+        <dt>Typ A — osoby przewlekle psychicznie chore</dt>
+        <dd>Potrzeba strefy o niskiej stymulacji, możliwości wycofania się bez opuszczania sali, przewidywalnej organizacji przestrzeni i czytelnego planu dnia.</dd>
+        <dt>Typ B — osoby z niepełnosprawnością intelektualną</dt>
+        <dd>Potrzeba stanowisk o stopniowanym poziomie trudności, komunikacji obrazkowej, materiałów o czytelnym oznakowaniu i narzędzi z zabezpieczeniami.</dd>
+        <dt>Typ C — osoby z innymi przewlekłymi zaburzeniami czynności psychicznych</dt>
+        <dd>Potrzeba wyposażenia do treningu funkcji poznawczych oraz stanowisk umożliwiających pracę indywidualną w obrębie sali grupowej.</dd>
+        <dt>Typ D — osoby ze spektrum autyzmu lub niepełnosprawnościami sprzężonymi</dt>
+        <dd>Potrzeba kontroli bodźców (akustyka, oświetlenie bezmigotaniowe, zaciemnienie), przestrzeni wyciszenia oraz sprzętu wspomagającego komunikację (AAC).</dd>
+      </dl>
+      <p><strong>3.2.</strong> Wyposażenie musi umożliwiać realizację usług wymaganych rozporządzeniem o ŚDS, w szczególności: treningu umiejętności praktycznych, treningu funkcji poznawczych, treningu budżetowego, elementów treningu umiejętności samoobsługi, terapii zajęciowej (arteterapia, ergoterapia, muzykoterapia, biblioterapia) oraz zajęć wspierających w zakresie umiejętności społecznych.</p>
+      <p><strong>3.3.</strong> Aranżacja pracowni zakłada cztery strefy w jednym pomieszczeniu: <strong>strefę stołów warsztatowych</strong> (praca grupowa, przestawialna), <strong>strefę stanowisk technicznych</strong> pod ścianą z instalacjami (zlewozmywak, maszyny, suszarka prac), <strong>strefę ekranu i pracy poznawczej</strong> oraz <strong>strefę wyciszenia</strong> wydzieloną parawanami akustycznymi.</p>
+      <p><strong>3.4.</strong> Meble przeznaczone do konfiguracji grupowej muszą być przestawialne przez jedną osobę i łączyć się w zestawy — stąd wymóg blatów trapezowych i podstaw na regulowanych stopkach.</p>
+      <div class="nota">
+        <span class="label">Wskazówka projektowa</span>
+        <p>Minimalna szerokość ciągów komunikacyjnych między meblami wynosi 120 cm, a przestrzeń manewrowa dla wózka przy każdym stanowisku podjazdowym — 150 × 150 cm. Wykonawca ma obowiązek uwzględnić te wymiary w przedkładanym projekcie rozmieszczenia (<a href="#s12">§ 12 ust. 12.2</a>), a nie jedynie dostarczyć meble o wymiarach katalogowych.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= § 4 ================= -->
+  <section id="s4">
+    <h2 class="klauzula"><span class="sig">§ 4</span><span>Wymagania ogólne dla całości dostawy</span></h2>
+    <div class="rail">
+      <dl class="wymog">
+        <dt>4.1. Bezpieczeństwo konstrukcji</dt>
+        <dd>Wszystkie krawędzie i naroża mebli dostępne dla użytkownika zaokrąglone promieniem min. 2 mm lub zabezpieczone obrzeżem ABS o grubości min. 2 mm, klejonym na gorąco. Niedopuszczalne są wystające elementy złączne, ostre zakończenia rur i krawędzie tnące. Wszystkie meble wysokie (powyżej 1,2 m) oraz regały otwarte muszą być wyposażone w fabryczne zestawy kotwiące do ściany i dostarczone z ich zamontowaniem.</dd>
+
+        <dt>4.2. Materiały</dt>
+        <dd>Płyty drewnopochodne w klasie emisji formaldehydu <strong>E1</strong>. Powierzchnie robocze i wszystkie powierzchnie dotykowe zmywalne, odporne na środki dezynfekcyjne na bazie alkoholu i chloru w stężeniach użytkowych. Tkaniny obiciowe o odporności na ścieranie min. 40 000 cykli Martindale'a, zmywalne lub zdejmowalne i prane w temp. min. 60 °C.</dd>
+
+        <dt>4.3. Odporność ogniowa tapicerki</dt>
+        <dd>Wszystkie elementy tapicerowane (krzesła, pufy, parawany, kołdry obciążeniowe, rolety) muszą wykazywać niezapalność wobec źródła tlącego i płomieniowego.</dd>
+
+        <dt>4.4. Higiena</dt>
+        <dd>Meble oraz wykładziny — objęte ważnym atestem higienicznym wydanym przez Narodowy Instytut Zdrowia Publicznego PZH — Państwowy Instytut Badawczy lub równoważną jednostkę w rozumieniu <a href="#s6">§ 6</a>.</dd>
+
+        <dt>4.5. Sprzęt elektryczny</dt>
+        <dd>Oznakowanie CE, deklaracja zgodności UE, instrukcja obsługi w języku polskim, wtyk zgodny z polskim standardem sieciowym. Urządzenia dostępne dla uczestników — wyposażone w zabezpieczenie przed przypadkowym uruchomieniem oraz wyłącznik awaryjny lub odcięcie termiczne, stosownie do rodzaju urządzenia.</dd>
+
+        <dt>4.6. Kolorystyka i oznakowanie</dt>
+        <dd>Paleta stonowana, matowa, bez wzorów o wysokiej częstotliwości. Kontrast luminancji między posadzką, meblem a ścianą nie mniejszy niż 30 punktów LRV — dla orientacji osób słabowidzących. Wszystkie moduły przechowywania oznakowane etykietami tekstowo-obrazkowymi w systemie spójnym z systemem komunikacji z pozycji <span class="mono">E/06</span>.</dd>
+
+        <dt>4.7. Jednolitość systemu</dt>
+        <dd>Meble z grup A i B muszą pochodzić z jednego systemu meblowego jednego producenta — wspólna kolorystyka korpusów, blatów i uchwytów oraz możliwość dokupienia modułów w okresie min. 5 lat od odbioru. Wykonawca składa w tym zakresie oświadczenie o dostępności części zamiennych.</dd>
+
+        <dt>4.8. Kompletność</dt>
+        <dd>Cena oferty obejmuje wszystkie elementy niezbędne do użytkowania zgodnie z przeznaczeniem: okucia, akcesoria montażowe, przewody, zasilacze, uchwyty ścienne, oprogramowanie wraz z licencjami, materiały startowe wskazane w pozycjach. Brak wyszczególnienia elementu drobnego nie zwalnia wykonawcy z obowiązku jego dostarczenia.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= § 5 ================= -->
+  <section id="s5">
+    <h2 class="klauzula"><span class="sig">§ 5</span><span>Normy, certyfikaty i dokumenty potwierdzające</span></h2>
+    <div class="rail">
+      <p>Poniższe normy stanowią odniesienie w rozumieniu art. 101 ustawy PZP. Przy każdym odniesieniu do normy zamawiający dopuszcza rozwiązania równoważne na zasadach <a href="#s6">§ 6</a>.</p>
+    </div>
+
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Wykaz norm odniesienia według przedmiotu</caption>
+          <thead>
+            <tr>
+              <th style="min-width:200px">Zakres</th>
+              <th style="min-width:260px">Normy odniesienia</th>
+              <th style="min-width:280px">Wymaganie i sposób potwierdzenia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Meble do siedzenia — użytkowanie kontraktowe</td>
+              <td class="normy"><span class="n">PN-EN 16139</span>, <span class="n">PN-EN 1728</span>, <span class="n">PN-EN 12520</span></td>
+              <td class="normy">Poziom użytkowania L2 (intensywny). Sprawozdanie z badań wytrzymałościowych, trwałości i stateczności wydane przez laboratorium akredytowane.</td>
+            </tr>
+            <tr>
+              <td>Krzesła biurowe (stanowiska personelu)</td>
+              <td class="normy"><span class="n">PN-EN 1335-1/-2/-3</span></td>
+              <td class="normy">Typ A wymiarów, regulacja wysokości siedziska i podparcia lędźwiowego. Sprawozdanie z badań.</td>
+            </tr>
+            <tr>
+              <td>Stoły i blaty robocze</td>
+              <td class="normy"><span class="n">PN-EN 527-1/-2/-3</span>, <span class="n">PN-EN 12521</span></td>
+              <td class="normy">Wymiary funkcjonalne, wymagania bezpieczeństwa i stateczności; obciążenie robocze blatu min. 50 kg/m².</td>
+            </tr>
+            <tr>
+              <td>Meble przy stanowiskach uczestników o zmiennej wysokości</td>
+              <td class="normy"><span class="n">PN-EN 1729-1</span>, <span class="n">PN-EN 1729-2</span></td>
+              <td class="normy">Wymiary funkcjonalne w rozmiarach 5–7 oraz wymagania bezpieczeństwa i metody badań.</td>
+            </tr>
+            <tr>
+              <td>Meble do przechowywania — użytkowanie niemieszkaniowe</td>
+              <td class="normy"><span class="n">PN-EN 16121</span>, <span class="n">PN-EN 16122</span></td>
+              <td class="normy">Wymagania bezpieczeństwa, wytrzymałości, trwałości i <strong>stateczności (odporność na wywrócenie)</strong>. Sprawozdanie z badań obowiązkowe dla grupy B.</td>
+            </tr>
+            <tr>
+              <td>Meble kuchenne i szafki z blatem</td>
+              <td class="normy"><span class="n">PN-EN 14749</span></td>
+              <td class="normy">Bezpieczeństwo i wytrzymałość mebli do przechowywania i blatów.</td>
+            </tr>
+            <tr>
+              <td>Emisja formaldehydu z płyt</td>
+              <td class="normy"><span class="n">PN-EN 13986</span>, <span class="n">PN-EN ISO 12460-3</span> lub <span class="n">-5</span></td>
+              <td class="normy">Klasa <strong>E1</strong>. Deklaracja producenta płyty wraz ze sprawozdaniem z badań.</td>
+            </tr>
+            <tr>
+              <td>Zapalność mebli tapicerowanych</td>
+              <td class="normy"><span class="n">PN-EN 1021-1</span>, <span class="n">PN-EN 1021-2</span></td>
+              <td class="normy">Brak zapłonu wobec źródła tlącego (papieros) i płomieniowego (równoważnik zapałki).</td>
+            </tr>
+            <tr>
+              <td>Reakcja na ogień materiałów wykończeniowych</td>
+              <td class="normy"><span class="n">PN-EN 13501-1</span></td>
+              <td class="normy">Wykładzina min. klasa <strong>B<sub>fl</sub>-s1</strong>; tkaniny zasłonowe i rolety trudno zapalne.</td>
+            </tr>
+            <tr>
+              <td>Wykładziny podłogowe</td>
+              <td class="normy"><span class="n">PN-EN 14041</span>, <span class="n">PN-EN ISO 10874</span></td>
+              <td class="normy">Klasa użytkowa min. 33 (obiektowa intensywna), antypoślizgowość min. <strong>R9</strong>, właściwości antyelektrostatyczne.</td>
+            </tr>
+            <tr>
+              <td>Bezpieczeństwo pomocy o charakterze zabawki</td>
+              <td class="normy"><span class="n">PN-EN 71-1</span>, <span class="n">-2</span>, <span class="n">-3</span>, <span class="n">-7</span>, <span class="n">-9</span>; <span class="n">PN-EN IEC 62115</span></td>
+              <td class="normy">Właściwości mechaniczne i fizyczne, palność, migracja pierwiastków, farby do malowania palcami, zabawki elektryczne. Deklaracja zgodności UE i oznakowanie CE.</td>
+            </tr>
+            <tr>
+              <td>Produkty wspomagające dla osób z niepełnosprawnościami</td>
+              <td class="normy"><span class="n">PN-EN ISO 21856</span>, <span class="n">PN-EN ISO 9999</span></td>
+              <td class="normy">Wymagania ogólne i metody badań; klasyfikacja produktu. Dla wyrobów medycznych dodatkowo dokumentacja zgodna z MDR (UE) 2017/745.</td>
+            </tr>
+            <tr>
+              <td>Oświetlenie wnętrza</td>
+              <td class="normy"><span class="n">PN-EN 12464-1</span></td>
+              <td class="normy">Natężenie min. <strong>300 lx</strong> ogólne i <strong>500 lx</strong> na stanowiskach prac precyzyjnych, <strong>UGR ≤ 19</strong>, oddawanie barw <strong>R<sub>a</sub> ≥ 80</strong>, brak migotania. Obliczenia fotometryczne przedkłada wykonawca.</td>
+            </tr>
+            <tr>
+              <td>Sprzęt AGD i urządzenia elektryczne</td>
+              <td class="normy"><span class="n">PN-EN IEC 60335-1</span> i właściwe arkusze <span class="n">-2-xx</span></td>
+              <td class="normy">Deklaracja zgodności UE, oznakowanie CE, karta produktu i etykieta energetyczna, gdy dotyczy.</td>
+            </tr>
+            <tr>
+              <td>Sprzęt audio, wideo i teleinformatyczny</td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span>, <span class="n">PN-EN 55032/55035</span></td>
+              <td class="normy">Bezpieczeństwo użytkowania oraz kompatybilność elektromagnetyczna.</td>
+            </tr>
+            <tr>
+              <td>Tablice do pisania i prezentacji</td>
+              <td class="normy"><span class="n">PN-EN 14434</span></td>
+              <td class="normy">Wymagania bezpieczeństwa, ergonomii i właściwości powierzchni piszącej.</td>
+            </tr>
+            <tr>
+              <td>Znaki bezpieczeństwa i ewakuacyjne</td>
+              <td class="normy"><span class="n">PN-EN ISO 7010</span>, <span class="n">PN-N-01256</span> seria</td>
+              <td class="normy">Znaki fotoluminescencyjne o parametrach luminancji zgodnych z normą; rozmieszczenie zgodne z instrukcją bezpieczeństwa pożarowego obiektu.</td>
+            </tr>
+            <tr>
+              <td>Gaśnice przenośne</td>
+              <td class="normy"><span class="n">PN-EN 3-7</span></td>
+              <td class="normy">Świadectwo dopuszczenia CNBOP-PIB, aktualny przegląd i legalizacja na dzień odbioru.</td>
+            </tr>
+            <tr>
+              <td>Materiały do kontaktu z żywnością</td>
+              <td class="normy">rozp. <span class="n">(WE) 1935/2004</span>, <span class="n">(UE) 10/2011</span></td>
+              <td class="normy">Deklaracja zgodności materiałowej dla blatów, naczyń i pojemników użytkowanych przy treningu.</td>
+            </tr>
+            <tr>
+              <td>Substancje chemiczne (farby, kleje, masy, glazury)</td>
+              <td class="normy">rozp. <span class="n">(WE) 1907/2006 (REACH)</span>, <span class="n">(WE) 1272/2008 (CLP)</span></td>
+              <td class="normy">Karty charakterystyki w języku polskim. Materiały bezrozpuszczalnikowe, bez substancji SVHC; glazury ceramiczne bezołowiowe i bezkadmowe.</td>
+            </tr>
+            <tr>
+              <td>Pochodzenie drewna (kryterium jakościowe)</td>
+              <td class="normy"><span class="n">FSC</span>, <span class="n">PEFC</span> lub równoważne</td>
+              <td class="normy">Punktowane w kryterium oceny ofert (<a href="#s14">§ 14</a>), nie stanowi warunku dopuszczenia.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rail">
+      <div class="nota">
+        <span class="label">Art. 105–107 PZP</span>
+        <p>Zamawiający żąda przedmiotowych środków dowodowych — sprawozdań z badań i certyfikatów — wyłącznie w zakresie wskazanym powyżej jako obowiązkowy. Zgodnie z art. 106 ust. 3 PZP wykonawca, który z przyczyn od siebie niezależnych nie mógł uzyskać wskazanego dokumentu, może przedłożyć inne środki dowodowe potwierdzające spełnianie wymagań w równoważnym stopniu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= § 6 ================= -->
+  <section id="s6">
+    <h2 class="klauzula"><span class="sig">§ 6</span><span>Klauzula równoważności</span></h2>
+    <div class="rail">
+      <p><strong>6.1.</strong> Przedmiot zamówienia opisano bez wskazywania znaków towarowych, patentów lub pochodzenia. Jeżeli w dokumentacji pojawi się takie wskazanie, ma ono wyłącznie charakter przykładowy, jest uzasadnione specyfiką przedmiotu zamówienia i każdorazowo należy je czytać z dopiskiem <strong>„lub równoważny"</strong> — zgodnie z art. 99 ust. 5 i 6 ustawy PZP.</p>
+      <p><strong>6.2.</strong> Za rozwiązanie równoważne uznaje się wyrób, który spełnia łącznie następujące kryteria:</p>
+      <ol class="lettered">
+        <li>posiada wszystkie parametry techniczne i funkcjonalne wskazane w kolumnie „Przedmiot i parametry minimalne" na poziomie nie gorszym niż określony, przy czym parametry opisane jako „min." mogą być wyższe, a opisane jako „maks." — niższe;</li>
+        <li>spełnia normy wskazane w <a href="#s5">§ 5</a> lub normy je zastępujące albo normy równoważne, tj. zapewniające co najmniej ten sam poziom bezpieczeństwa, wytrzymałości i trwałości, co wykonawca wykazuje sprawozdaniem z badań;</li>
+        <li>jest kompatybilny z pozostałymi elementami zamówienia w zakresie wymiarów modularnych, kolorystyki i systemu oznakowania (<a href="#s4">§ 4 ust. 4.6 i 4.7</a>);</li>
+        <li>nie wymaga od zamawiającego poniesienia dodatkowych nakładów na adaptację pomieszczenia, instalacje lub oprogramowanie.</li>
+      </ol>
+      <p><strong>6.3.</strong> Ciężar wykazania równoważności spoczywa na wykonawcy. Wykonawca powołujący się na równoważność składa wraz z ofertą kartę katalogową wyrobu wraz z zestawieniem porównawczym parametrów w układzie odpowiadającym tabelom z <a href="#s8">§ 8</a>.</p>
+      <p><strong>6.4.</strong> W przypadku odniesienia do certyfikatu lub etykiety zamawiający akceptuje certyfikat lub etykietę równoważną wydaną przez inną jednostkę oceniającą zgodność, akredytowaną zgodnie z rozporządzeniem (WE) nr 765/2008.</p>
+    </div>
+  </section>
+
+  <!-- ================= § 7 ================= -->
+  <section id="s7">
+    <h2 class="klauzula"><span class="sig">§ 7</span><span>Wymagania w zakresie dostępności</span></h2>
+    <div class="rail">
+      <p>Wymagania obowiązkowe na podstawie art. 100 ustawy PZP — zamówienie jest przeznaczone do użytku osób fizycznych, w tym osób z niepełnosprawnościami — oraz ustawy o zapewnianiu dostępności.</p>
+      <dl class="wymog">
+        <dt>7.1. Dostępność stanowisk pracy</dt>
+        <dd>Co najmniej <strong>25 % stanowisk</strong> przy stołach dostępnych dla osoby poruszającej się na wózku: prześwit pod blatem min. 70 cm wysokości, 80 cm szerokości i 60 cm głębokości. Blaty pozycji <span class="mono">A/01</span> i <span class="mono">A/02</span> z regulacją wysokości w zakresie obejmującym 58–76 cm.</dd>
+
+        <dt>7.2. Zasięg i chwyt</dt>
+        <dd>Elementy obsługiwane przez uczestników (uchwyty, włączniki, dozowniki, półki użytkowe) rozmieszczone w strefie 40–120 cm nad posadzką. Uchwyty typu relingowego lub krawędziowego, umożliwiające obsługę zaciśniętą dłonią, bez konieczności chwytu szczypcowego i obrotu nadgarstka.</dd>
+
+        <dt>7.3. Percepcja wzrokowa</dt>
+        <dd>Kontrast krawędzi blatów i frontów wobec tła min. 30 punktów LRV. Oznakowanie modułów w druku bezszeryfowym o wysokości znaku min. 20 mm, z odpowiadającym piktogramem. Powierzchnie matowe — połysk maks. 30 GU — eliminujące odbicia olśniewające.</dd>
+
+        <dt>7.4. Percepcja słuchowa i akustyka</dt>
+        <dd>Parawany akustyczne (<span class="mono">F/06</span>) o klasie pochłaniania dźwięku min. C wg PN-EN ISO 11654. Zestaw nagłośnieniowy (<span class="mono">D/04</span>) wyposażony w wyjście umożliwiające współpracę z pętlą indukcyjną lub systemem FM.</dd>
+
+        <dt>7.5. Dostępność cyfrowa</dt>
+        <dd>Oprogramowanie i treści cyfrowe dostarczane w ramach pozycji grupy D — zgodne z wymaganiami WCAG na poziomie AA. Urządzenia dotykowe z obsługą funkcji dostępności systemu operacyjnego: czytnik ekranu, powiększenie, sterowanie przełącznikiem, wydłużony czas reakcji dotyku.</dd>
+
+        <dt>7.6. Komunikacja alternatywna i wspomagająca (AAC)</dt>
+        <dd>Pozycje <span class="mono">D/03</span>, <span class="mono">D/05</span> i <span class="mono">E/06</span> tworzą spójny system komunikacji obrazkowej: symbole użyte w oprogramowaniu na tabletach, na tablicach komunikacyjnych i na etykietach mebli muszą pochodzić z jednego zbioru symboli.</dd>
+
+        <dt>7.7. Bezpieczeństwo użytkowania</dt>
+        <dd>Brak elementów wystających poza obrys mebla w strefie 0,7–2,0 m nad posadzką. Wszystkie meble mobilne na kółkach wyposażone w blokady min. dwóch kółek. Szuflady z blokadą wysuwu uniemożliwiającą wypadnięcie.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= § 8 ================= -->
+  <section id="s8">
+    <h2 class="klauzula"><span class="sig">§ 8</span><span>Szczegółowa specyfikacja przedmiotu zamówienia</span></h2>
+    <div class="rail">
+      <p>Zamówienie podstawowe obejmuje 63 pozycje w dziewięciu grupach asortymentowych. Ceny jednostkowe są wartościami szacunkowymi zamawiającego, ustalonymi zgodnie z art. 28 i 32 ustawy PZP; nie stanowią one ceny maksymalnej i nie podlegają ujawnieniu przed otwarciem ofert.</p>
+      <p>Kod pozycji ma budowę <span class="mono">[grupa]/[numer]</span> i jest identyfikatorem stosowanym w całym postępowaniu — w formularzu cenowym, w protokole odbioru i w księdze inwentarzowej ośrodka.</p>
+    </div>
+
+    <!-- GRUPA A -->
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Grupa A — Meble stanowisk terapeutycznych
+            <span class="cpv">CPV: 39112000-0 Krzesła · 39121200-8 Stoły · 39113000-7 Różne siedziska i krzesła</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Kod</th><th>Przedmiot i parametry minimalne</th><th>Normy i dokumenty</th><th>J.m.</th><th class="num">Ilość</th><th class="num">Cena jedn. netto</th><th class="num">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kod">A/01</td>
+              <td class="przedmiot"><span class="nazwa">Stół warsztatowy modułowy, blat trapezowy</span><span class="param">Blat trapezowy 120 × 60 cm (podstawa dłuższa/krótsza 120/60), umożliwiający zestawienie 3 sztuk w heksagon i 6 sztuk w owal. Laminat HPL gr. min. 25 mm, odporny na zarysowania i zaplamienia, obrzeże ABS 2 mm, naroża R min. 3 mm. Stelaż stalowy malowany proszkowo, rura kwadratowa min. 40 × 40 × 1,5 mm. <strong>Płynna regulacja wysokości blatu w zakresie obejmującym co najmniej 58–76 cm</strong>, mechanizm bezpieczny dla palców. Stopki poziomujące ±15 mm.</span></td>
+              <td class="normy"><span class="n">PN-EN 527-2</span>, <span class="n">PN-EN 1729-1/-2</span>, <span class="n">PN-EN 13986</span> (E1)<br>atest higieniczny PZH</td>
+              <td class="jm">szt.</td><td class="num">6</td><td class="num">1 450,00</td><td class="num">8 700,00</td>
+            </tr>
+            <tr>
+              <td class="kod">A/02</td>
+              <td class="przedmiot"><span class="nazwa">Stół podjazdowy dla użytkownika wózka</span><span class="param">Blat 120 × 70 cm z wycięciem półkolistym gł. 20 cm, obejmującym tułów użytkownika. Prześwit pod blatem min. 70 cm × 80 cm × 60 cm. Regulacja wysokości 65–85 cm. Krawędź wycięcia wyoblona i wyściełana miękkim profilem. Stelaż bez poprzeczki czołowej.</span></td>
+              <td class="normy"><span class="n">PN-EN 527-2</span>, <span class="n">PN-EN ISO 21856</span><br>art. 100 PZP — dostępność</td>
+              <td class="jm">szt.</td><td class="num">2</td><td class="num">1 650,00</td><td class="num">3 300,00</td>
+            </tr>
+            <tr>
+              <td class="kod">A/03</td>
+              <td class="przedmiot"><span class="nazwa">Krzesło terapeutyczne z regulacją wysokości</span><span class="param">Siedzisko i oparcie ze sklejki formowanej lub tworzywa, profilowane, z tapicerką zmywalną. Regulacja wysokości siedziska w zakresie obejmującym 42–52 cm. Podłokietniki demontowalne bez użycia narzędzi specjalistycznych. Stopki filcowe niebrudzące. Nośność min. 130 kg. Poziom użytkowania L2.</span></td>
+              <td class="normy"><span class="n">PN-EN 16139</span> (L2), <span class="n">PN-EN 1728</span>, <span class="n">PN-EN 1021-1/-2</span></td>
+              <td class="jm">szt.</td><td class="num">12</td><td class="num">620,00</td><td class="num">7 440,00</td>
+            </tr>
+            <tr>
+              <td class="kod">A/04</td>
+              <td class="przedmiot"><span class="nazwa">Krzesło ze stabilizacją boczną tułowia</span><span class="param">Krzesło terapeutyczne z regulowanymi peletami bocznymi, pasem stabilizującym miednicę z klamrą niedostępną dla użytkownika, podnóżkiem o regulowanej wysokości i kącie. Regulacja głębokości siedziska. Konstrukcja umożliwiająca korektę ustawienia bez demontażu. Tapicerka zdejmowalna, prana w 60 °C.</span></td>
+              <td class="normy"><span class="n">PN-EN ISO 21856</span>, <span class="n">PN-EN 16139</span><br>deklaracja zgodności; MDR jeśli wyrób medyczny</td>
+              <td class="jm">szt.</td><td class="num">3</td><td class="num">1 380,00</td><td class="num">4 140,00</td>
+            </tr>
+            <tr>
+              <td class="kod">A/05</td>
+              <td class="przedmiot"><span class="nazwa">Taboret obrotowy terapeuty</span><span class="param">Podnośnik gazowy, regulacja 45–60 cm, siedzisko tapicerowane śr. min. 33 cm, podstawa pięcioramienna, kółka z hamulcem obciążeniowym (blokada przy braku obciążenia).</span></td>
+              <td class="normy"><span class="n">PN-EN 1335-2</span>, <span class="n">PN-EN 1021-1/-2</span></td>
+              <td class="jm">szt.</td><td class="num">2</td><td class="num">460,00</td><td class="num">920,00</td>
+            </tr>
+            <tr>
+              <td class="kod">A/06</td>
+              <td class="przedmiot"><span class="nazwa">Stół demonstracyjny prowadzącego</span><span class="param">Blat 160 × 80 cm, HPL gr. min. 25 mm. Zabudowa dolna: szafka z drzwiami zamykanymi na zamek patentowy oraz dwie szuflady na prowadnicach z pełnym wysuwem i cichym domykiem. Przelotka kablowa i listwa zasilająca 4-gniazdowa z wyłącznikiem, zamocowana pod blatem.</span></td>
+              <td class="normy"><span class="n">PN-EN 527-2</span>, <span class="n">PN-EN 14749</span>, <span class="n">PN-EN 13986</span> (E1)</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">2 200,00</td><td class="num">2 200,00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="6">Razem grupa A (netto)</td><td class="num">26 700,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- GRUPA B -->
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Grupa B — Meble do przechowywania i organizacji materiałów
+            <span class="cpv">CPV: 39122100-4 Szafy · 39141100-3 Regały · 39131000-9 Regały biurowe</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Kod</th><th>Przedmiot i parametry minimalne</th><th>Normy i dokumenty</th><th>J.m.</th><th class="num">Ilość</th><th class="num">Cena jedn. netto</th><th class="num">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kod">B/01</td>
+              <td class="przedmiot"><span class="nazwa">Regał otwarty na pojemniki, 5 poziomów</span><span class="param">Wymiary ok. 90 × 40 × 190 cm. Płyta wiórowa laminowana gr. min. 18 mm, plecy gr. min. 8 mm w feldze. Półki o regulowanym rozstawie co 32 mm, ugięcie pod obciążeniem 40 kg maks. 3 mm. <strong>Dostarczany i montowany wraz z kotwieniem do ściany</strong>. Dolne dwa poziomy przystosowane do pojemników z poz. B/05.</span></td>
+              <td class="normy"><span class="n">PN-EN 16121/16122</span> (stateczność), <span class="n">PN-EN 13986</span> (E1)<br>atest higieniczny PZH</td>
+              <td class="jm">szt.</td><td class="num">4</td><td class="num">1 150,00</td><td class="num">4 600,00</td>
+            </tr>
+            <tr>
+              <td class="kod">B/02</td>
+              <td class="przedmiot"><span class="nazwa">Szafa zamykana na materiały nadzorowane</span><span class="param">Wymiary ok. 90 × 45 × 190 cm, drzwi pełne na zawiasach puszkowych z regulacją 3D i kątem otwarcia min. 100°, zamek patentowy jednopunktowy, 2 komplety kluczy. 4 półki przestawne. Przeznaczenie: narzędzia ostre, glazury, kleje, chemia — zgodnie z instrukcją BHP pracowni.</span></td>
+              <td class="normy"><span class="n">PN-EN 16121/16122</span>, <span class="n">PN-EN 14749</span></td>
+              <td class="jm">szt.</td><td class="num">2</td><td class="num">1 690,00</td><td class="num">3 380,00</td>
+            </tr>
+            <tr>
+              <td class="kod">B/03</td>
+              <td class="przedmiot"><span class="nazwa">Kontener mobilny 3-szufladowy</span><span class="param">Wymiary ok. 43 × 55 × 60 cm, kółka z blokadą min. 2 szt., szuflady na prowadnicach rolkowych z blokadą wysuwu, zamek centralny. Uchwyty relingowe umożliwiające chwyt całą dłonią.</span></td>
+              <td class="normy"><span class="n">PN-EN 16121/16122</span></td>
+              <td class="jm">szt.</td><td class="num">4</td><td class="num">690,00</td><td class="num">2 760,00</td>
+            </tr>
+            <tr>
+              <td class="kod">B/04</td>
+              <td class="przedmiot"><span class="nazwa">Szafka podzlewozmywakowa z blatem roboczym</span><span class="param">Szerokość min. 120 cm, korpus w klasie wodoodporności podwyższonej, blat laminowany HPL gr. min. 38 mm z uszczelnieniem krawędzi i listwą przyblatową. Front dwuskrzydłowy, wnętrze wyłożone materiałem zmywalnym. Otwór pod zlewozmywak z poz. G/01 wykonany fabrycznie.</span></td>
+              <td class="normy"><span class="n">PN-EN 14749</span>, rozp. <span class="n">(WE) 1935/2004</span></td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">1 850,00</td><td class="num">1 850,00</td>
+            </tr>
+            <tr>
+              <td class="kod">B/05</td>
+              <td class="przedmiot"><span class="nazwa">Komplet pojemników transparentnych z systemem etykiet</span><span class="param">Komplet 40 szt. w trzech rozmiarach (ok. 5 l / 10 l / 20 l), tworzywo przezroczyste, bez BPA, z pokrywami i uchwytami. Kompatybilne wymiarowo z regałami B/01. Wraz z kompletem etykiet tekstowo-obrazkowych i ramek etykietowych mocowanych bez klejenia.</span></td>
+              <td class="normy"><span class="n">PN-EN 71-3</span> (migracja pierwiastków), REACH</td>
+              <td class="jm">kpl.</td><td class="num">3</td><td class="num">480,00</td><td class="num">1 440,00</td>
+            </tr>
+            <tr>
+              <td class="kod">B/06</td>
+              <td class="przedmiot"><span class="nazwa">Suszarka do prac plastycznych, 20 poziomów</span><span class="param">Konstrukcja stalowa lub aluminiowa, 20 wysuwanych półek na format min. A2, prowadnice pełnego wysuwu, kółka z blokadą. Konstrukcja stateczna po wysunięciu wszystkich półek jednocześnie.</span></td>
+              <td class="normy"><span class="n">PN-EN 16121</span> (stateczność)</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">1 250,00</td><td class="num">1 250,00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="6">Razem grupa B (netto)</td><td class="num">15 280,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- GRUPA C -->
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Grupa C — Wyposażenie arteterapii i ergoterapii
+            <span class="cpv">CPV: 37820000-2 Wyroby artystyczne · 39162100-6 Pomoce dydaktyczne · 42715000-1 Maszyny do szycia</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Kod</th><th>Przedmiot i parametry minimalne</th><th>Normy i dokumenty</th><th>J.m.</th><th class="num">Ilość</th><th class="num">Cena jedn. netto</th><th class="num">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kod">C/01</td>
+              <td class="przedmiot"><span class="nazwa">Sztaluga stojąca regulowana</span><span class="param">Drewno bukowe lite, olejowane. Regulacja wysokości podpórki i kąta pochylenia ramy, praca w pozycji stojącej i siedzącej. Maks. format płótna min. 120 cm. Podstawa stateczna, bez ryzyka przewrócenia przy nacisku bocznym 100 N.</span></td>
+              <td class="normy"><span class="n">PN-EN 71-3</span> (powłoki), FSC/PEFC — punktowane</td>
+              <td class="jm">szt.</td><td class="num">4</td><td class="num">390,00</td><td class="num">1 560,00</td>
+            </tr>
+            <tr>
+              <td class="kod">C/02</td>
+              <td class="przedmiot"><span class="nazwa">Sztaluga stołowa</span><span class="param">Drewno lite, składana, regulacja kąta w min. 3 pozycjach, format do A2. Stopki antypoślizgowe.</span></td>
+              <td class="normy"><span class="n">PN-EN 71-3</span></td>
+              <td class="jm">szt.</td><td class="num">6</td><td class="num">150,00</td><td class="num">900,00</td>
+            </tr>
+            <tr>
+              <td class="kod">C/03</td>
+              <td class="przedmiot"><span class="nazwa">Stół podświetlany do kalki i pracy z konturem</span><span class="param">Blat roboczy min. 60 × 45 cm, podświetlenie LED o płynnej regulacji jasności, bez migotania (współczynnik tętnienia &lt; 5 %), temperatura barwowa neutralna. Powierzchnia mleczna, odporna na zarysowania, zmywalna. Nachylenie regulowane.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span>, <span class="n">PN-EN 12464-1</span> (brak migotania)</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">2 400,00</td><td class="num">2 400,00</td>
+            </tr>
+            <tr>
+              <td class="kod">C/04</td>
+              <td class="przedmiot"><span class="nazwa">Krosno tkackie ramowe stołowe</span><span class="param">Rama drewniana o polu tkackim min. 40 × 60 cm, komplet nicielnic, bidło i czółenka. Wykończenie gładkie, bez drzazg. Wraz z zestawem startowym osnowy i wątku.</span></td>
+              <td class="normy"><span class="n">PN-EN 71-1</span>, <span class="n">PN-EN 71-3</span></td>
+              <td class="jm">szt.</td><td class="num">3</td><td class="num">480,00</td><td class="num">1 440,00</td>
+            </tr>
+            <tr>
+              <td class="kod">C/05</td>
+              <td class="przedmiot"><span class="nazwa">Maszyna do szycia z osłoną igły</span><span class="param">Min. 20 programów ściegu, <strong>regulacja prędkości szycia z możliwością ograniczenia prędkości maksymalnej</strong>, <strong>stała osłona igielnicy</strong>, automatyczne nawlekanie, przycisk start/stop umożliwiający pracę bez rozrusznika nożnego. Instrukcja w języku polskim. Wraz z pokrowcem i zestawem startowym igieł, nici i szpulek.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 60335-1</span>, <span class="n">-2-28</span><br>deklaracja zgodności UE, CE</td>
+              <td class="jm">szt.</td><td class="num">2</td><td class="num">1 750,00</td><td class="num">3 500,00</td>
+            </tr>
+            <tr>
+              <td class="kod">C/06</td>
+              <td class="przedmiot"><span class="nazwa">Zestaw narzędzi ręcznych w szafce narzędziowej</span><span class="param">Szafka warsztatowa z tablicą narzędziową i <strong>obrysami konturowymi narzędzi</strong> (kontrola kompletności przed zamknięciem pracowni), zamykana na zamek. Wyposażenie: piłki ręczne, strugi, tarniki, pilniki, młotki, imadła stołowe 2 szt., ściski, komplet dłut z osłonami ostrzy, przymiary. Narzędzia z rękojeściami ergonomicznymi antypoślizgowymi.</span></td>
+              <td class="normy"><span class="n">PN-EN ISO 21856</span> (ergonomia chwytu)<br>instrukcja BHP stanowiska</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">3 200,00</td><td class="num">3 200,00</td>
+            </tr>
+            <tr>
+              <td class="kod">C/07</td>
+              <td class="przedmiot"><span class="nazwa">Wycinarka termiczna z osłoną i odciągiem oparów</span><span class="param">Stół roboczy min. 40 × 50 cm, <strong>osłona strefy grzania</strong>, wyłącznik nożny z samoczynnym powrotem, <strong>miejscowy odciąg oparów z filtrem węglowym</strong>, sygnalizacja stanu nagrzania. Automatyczne wyłączenie po okresie bezczynności.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 60335-1</span><br>deklaracja zgodności UE, CE</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">1 400,00</td><td class="num">1 400,00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="6">Razem grupa C (netto)</td><td class="num">14 400,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- GRUPA D -->
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Grupa D — Sprzęt teleinformatyczny, multimedialny i komunikacja wspomagająca
+            <span class="cpv">CPV: 32322000-6 Urządzenia multimedialne · 30213100-6 Komputery przenośne · 30232110-8 Drukarki laserowe · 33196200-2 Urządzenia dla osób niepełnosprawnych</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Kod</th><th>Przedmiot i parametry minimalne</th><th>Normy i dokumenty</th><th>J.m.</th><th class="num">Ilość</th><th class="num">Cena jedn. netto</th><th class="num">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kod">D/01</td>
+              <td class="przedmiot"><span class="nazwa">Monitor interaktywny 65″ na stojaku mobilnym</span><span class="param">Przekątna min. 65″, rozdzielczość min. 3840 × 2160, dotyk min. 20 punktów, szkło hartowane o twardości min. 7 H z powłoką antyrefleksyjną, jasność min. 350 cd/m². Wbudowany moduł obliczeniowy lub slot OPS, głośniki min. 2 × 15 W. Oprogramowanie tablicowe z licencją bezterminową dla placówki, w polskiej wersji językowej. <strong>Stojak mobilny z regulacją wysokości i blokadą kółek</strong> — konieczny dla użytkowników wózków.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span>, <span class="n">PN-EN 55032/55035</span><br>WCAG AA dla oprogramowania (art. 100 PZP)</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">12 900,00</td><td class="num">12 900,00</td>
+            </tr>
+            <tr>
+              <td class="kod">D/02</td>
+              <td class="przedmiot"><span class="nazwa">Komputer terapeutyczny</span><span class="param">Procesor o wydajności odpowiadającej min. 8 000 pkt w teście PassMark CPU Mark, RAM min. 16 GB, dysk SSD min. 512 GB, ekran min. 15,6″ matowy Full HD. System operacyjny z licencją i wbudowanymi funkcjami dostępności. Wraz z torbą i myszą.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span><br>rozp. o BHP przy monitorach ekranowych</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">3 900,00</td><td class="num">3 900,00</td>
+            </tr>
+            <tr>
+              <td class="kod">D/03</td>
+              <td class="przedmiot"><span class="nazwa">Tablet terapeutyczny z oprogramowaniem AAC</span><span class="param">Ekran min. 10,5″, pamięć min. 128 GB, obsługa funkcji dostępności systemu (sterowanie przełącznikiem, powiększenie, czytnik ekranu, wydłużony czas dotyku). <strong>Etui wzmocnione z uchwytem i podpórką</strong>, odporne na upadek z wys. 1,2 m. <strong>Licencja na oprogramowanie do komunikacji wspomagającej i alternatywnej w polskiej wersji językowej</strong>, z bazą symboli spójną z poz. E/06.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span>, <span class="n">PN-EN ISO 9999</span><br>WCAG AA; art. 100 PZP</td>
+              <td class="jm">szt.</td><td class="num">3</td><td class="num">2 450,00</td><td class="num">7 350,00</td>
+            </tr>
+            <tr>
+              <td class="kod">D/04</td>
+              <td class="przedmiot"><span class="nazwa">Zestaw nagłośnieniowy przenośny</span><span class="param">Kolumna aktywna z zasilaniem akumulatorowym, czas pracy min. 6 h, moc min. 100 W RMS, mikrofon bezprzewodowy doręczny i nagłowny, odtwarzanie z nośnika USB i Bluetooth. <strong>Wyjście liniowe umożliwiające podłączenie pętli indukcyjnej lub systemu FM.</strong> Statyw w komplecie.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span>, <span class="n">PN-EN 55032</span><br>art. 6 ust. 3 ustawy o dostępności</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">2 600,00</td><td class="num">2 600,00</td>
+            </tr>
+            <tr>
+              <td class="kod">D/05</td>
+              <td class="przedmiot"><span class="nazwa">Zestaw dostępowy: klawiatura powiększona i przełącznik</span><span class="param">Klawiatura z powiększonymi klawiszami o wysokim kontraście i nakładką ograniczającą (osłoną klawiszy), interfejs USB. Przełącznik dostępowy (switch) o regulowanej sile nacisku wraz z interfejsem umożliwiającym sterowanie komputerem i tabletem. Uchwyt mocujący przełącznik do blatu lub wózka.</span></td>
+              <td class="normy"><span class="n">PN-EN ISO 9999</span>, <span class="n">PN-EN ISO 21856</span><br>art. 100 PZP</td>
+              <td class="jm">kpl.</td><td class="num">2</td><td class="num">1 100,00</td><td class="num">2 200,00</td>
+            </tr>
+            <tr>
+              <td class="kod">D/06</td>
+              <td class="przedmiot"><span class="nazwa">Urządzenie wielofunkcyjne laserowe A4 kolor</span><span class="param">Druk, skan, kopia; prędkość min. 20 str./min, automatyczny podajnik dokumentów, druk dwustronny, interfejs sieciowy i Wi-Fi. Zestaw startowy tonerów o wydajności min. 2 000 stron. Wykorzystywane m.in. do produkcji materiałów w druku powiększonym i etykiet obrazkowych.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span><br>karta produktu, etykieta energetyczna</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">2 400,00</td><td class="num">2 400,00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="6">Razem grupa D (netto)</td><td class="num">31 350,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- GRUPA E -->
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Grupa E — Pomoce terapeutyczne i dydaktyczne
+            <span class="cpv">CPV: 39162100-6 Pomoce dydaktyczne · 37520000-9 Zabawki · 37310000-4 Instrumenty muzyczne · 22113000-5 Książki</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Kod</th><th>Przedmiot i parametry minimalne</th><th>Normy i dokumenty</th><th>J.m.</th><th class="num">Ilość</th><th class="num">Cena jedn. netto</th><th class="num">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kod">E/01</td>
+              <td class="przedmiot"><span class="nazwa">Zestaw do treningu funkcji poznawczych</span><span class="param">Materiały do ćwiczenia uwagi, pamięci operacyjnej, sekwencjonowania, kategoryzacji i planowania — w <strong>co najmniej trzech stopniach trudności</strong>, umożliwiających pracę z uczestnikami typu A, B i C na wspólnym stanowisku. Elementy manipulacyjne o wymiarze min. 35 mm w każdym kierunku (bezpieczne przy odruchu wkładania do ust). Materiał zmywalny i dezynfekowalny. Wraz z instrukcją metodyczną w języku polskim.</span></td>
+              <td class="normy"><span class="n">PN-EN 71-1</span>, <span class="n">-2</span>, <span class="n">-3</span><br>deklaracja zgodności UE, CE</td>
+              <td class="jm">kpl.</td><td class="num">2</td><td class="num">1 800,00</td><td class="num">3 600,00</td>
+            </tr>
+            <tr>
+              <td class="kod">E/02</td>
+              <td class="przedmiot"><span class="nazwa">Zestaw do terapii ręki i grafomotoryki</span><span class="param">Masy plastyczne o zróżnicowanym oporze (min. 4 stopnie), chwytaki i szczypce terapeutyczne, piłeczki sensoryczne, nakładki na przybory do pisania, tablice i ścieżki grafomotoryczne, przewlekanki. Masy bezglutenowe, bez substancji SVHC, z kartą charakterystyki.</span></td>
+              <td class="normy"><span class="n">PN-EN 71-3</span>, <span class="n">PN-EN 71-7</span>, REACH — karta charakterystyki</td>
+              <td class="jm">kpl.</td><td class="num">3</td><td class="num">850,00</td><td class="num">2 550,00</td>
+            </tr>
+            <tr>
+              <td class="kod">E/03</td>
+              <td class="przedmiot"><span class="nazwa">Zestaw instrumentów do muzykoterapii (typu Orffa)</span><span class="param">Min. 25 instrumentów: perkusyjne niemelodyczne (bębenki, tamburyna, marakasy, klawesy, trójkąty, janczary) oraz melodyczne (dzwonki diatoniczne, cymbałki, ksylofon). Strojenie fabryczne, wykończenie bez ostrych krawędzi. Wraz z szafką lub wózkiem transportowym na instrumenty.</span></td>
+              <td class="normy"><span class="n">PN-EN 71-1</span>, <span class="n">-2</span>, <span class="n">-3</span></td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">3 400,00</td><td class="num">3 400,00</td>
+            </tr>
+            <tr>
+              <td class="kod">E/04</td>
+              <td class="przedmiot"><span class="nazwa">Misy i gong terapeutyczny z zestawem bijaków</span><span class="param">Min. 5 mis dźwiękowych o zróżnicowanej wielkości i stroju, gong o średnicy min. 40 cm ze stojakiem, komplet bijaków miękkich i twardych, podkładki. Do pracy w strefie wyciszenia (poz. F).</span></td>
+              <td class="normy"><span class="n">PN-EN 71-3</span> (migracja pierwiastków ze stopu)</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">2 100,00</td><td class="num">2 100,00</td>
+            </tr>
+            <tr>
+              <td class="kod">E/05</td>
+              <td class="przedmiot"><span class="nazwa">Zestaw do treningu budżetowego</span><span class="param">Banknoty i monety edukacyjne w obowiązującym nominale, portfele treningowe, terminal-atrapa i karty do nauki płatności bezgotówkowych, formularze i druki użytkowe (przekaz, rachunek), kalkulatory z powiększonym wyświetlaczem i funkcją mowy — min. 2 szt., materiały do planowania wydatków miesięcznych.</span></td>
+              <td class="normy"><span class="n">PN-EN 71-1/-3</span><br>realizacja treningu budżetowego wg rozp. o ŚDS</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">1 250,00</td><td class="num">1 250,00</td>
+            </tr>
+            <tr>
+              <td class="kod">E/06</td>
+              <td class="przedmiot"><span class="nazwa">System komunikacji obrazkowej</span><span class="param">Tablice komunikacyjne indywidualne i zbiorcze, zestaw min. 500 symboli w wersji zalaminowanej z mocowaniem rzepowym, tablica dzienna „plan aktywności", symbole do oznakowania mebli i pojemników. <strong>Zbiór symboli tożsamy z bazą oprogramowania z poz. D/03</strong> — wymóg spójności systemu komunikacji w całym ośrodku.</span></td>
+              <td class="normy">art. 6 pkt 3 ustawy o dostępności<br>licencja na wykorzystanie zbioru symboli</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">1 600,00</td><td class="num">1 600,00</td>
+            </tr>
+            <tr>
+              <td class="kod">E/07</td>
+              <td class="przedmiot"><span class="nazwa">Księgozbiór do biblioterapii</span><span class="param">Min. 60 pozycji, w tym <strong>co najmniej 20 w standardzie tekstu łatwego do czytania i zrozumienia (ETR)</strong> oraz co najmniej 15 w druku powiększonym (min. 16 pkt, krój bezszeryfowy). Tematyka: literatura piękna, poradniki umiejętności życiowych, materiały do zajęć wspierających. Wraz z regałem ekspozycyjnym frontowym.</span></td>
+              <td class="normy">standard ETR<br>art. 6 pkt 3 ustawy o dostępności</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">1 400,00</td><td class="num">1 400,00</td>
+            </tr>
+            <tr>
+              <td class="kod">E/08</td>
+              <td class="przedmiot"><span class="nazwa">Planer wizualny magnetyczny 100 × 70 cm</span><span class="param">Powierzchnia suchościeralna magnetyczna w ramie aluminiowej, podziałka na dni tygodnia i pory dnia, komplet magnetycznych kart aktywności z symbolami spójnymi z poz. E/06, półka na markery. Montaż ścienny w komplecie.</span></td>
+              <td class="normy"><span class="n">PN-EN 14434</span></td>
+              <td class="jm">szt.</td><td class="num">2</td><td class="num">690,00</td><td class="num">1 380,00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="6">Razem grupa E (netto)</td><td class="num">17 280,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- GRUPA F -->
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Grupa F — Strefa wyciszenia i stymulacji sensorycznej
+            <span class="cpv">CPV: 39516100-3 Meble tapicerowane · 33196200-2 Urządzenia dla osób niepełnosprawnych · 31500000-1 Urządzenia oświetleniowe · 39130000-2 Meble biurowe (parawany)</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Kod</th><th>Przedmiot i parametry minimalne</th><th>Normy i dokumenty</th><th>J.m.</th><th class="num">Ilość</th><th class="num">Cena jedn. netto</th><th class="num">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kod">F/01</td>
+              <td class="przedmiot"><span class="nazwa">Pufa sako</span><span class="param">Objętość min. 300 l, wypełnienie granulatem EPS w wewnętrznym worku na zamek zabezpieczonym przed otwarciem przez użytkownika. Pokrowiec zewnętrzny zdejmowalny, zmywalny lub prany w 60 °C, tkanina o odporności min. 40 000 cykli Martindale'a.</span></td>
+              <td class="normy"><span class="n">PN-EN 1021-1/-2</span> (trudnopalność), <span class="n">PN-EN 12520</span></td>
+              <td class="jm">szt.</td><td class="num">4</td><td class="num">480,00</td><td class="num">1 920,00</td>
+            </tr>
+            <tr>
+              <td class="kod">F/02</td>
+              <td class="przedmiot"><span class="nazwa">Kołdra obciążeniowa z poszwą</span><span class="param">Dwie sztuki o masie odpowiednio ok. 5 kg i ok. 7 kg, wypełnienie granulatem szklanym lub równoważnym rozłożonym w komorach przeszywanych, uniemożliwiających przemieszczanie się obciążenia. Poszwa zdejmowalna, prana w 60 °C. Wraz z instrukcją stosowania i przeciwwskazaniami.</span></td>
+              <td class="normy"><span class="n">PN-EN ISO 21856</span>, <span class="n">PN-EN 1021-1/-2</span><br>OEKO-TEX lub równoważny</td>
+              <td class="jm">szt.</td><td class="num">2</td><td class="num">690,00</td><td class="num">1 380,00</td>
+            </tr>
+            <tr>
+              <td class="kod">F/03</td>
+              <td class="przedmiot"><span class="nazwa">Kolumna wodna LED</span><span class="param">Wysokość min. 150 cm, rura z poliwęglanu, <strong>trwałe mocowanie do podłoża lub ściany uniemożliwiające przewrócenie</strong>, podświetlenie LED o płynnej zmianie barwy, sterowanie pilotem oraz przyciskiem przyczynowo-skutkowym dostępnym dla uczestnika. Zasilanie w klasie bezpieczeństwa SELV. Miękka osłona podstawy.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span>, <span class="n">PN-EN 60598</span><br>deklaracja zgodności UE, CE</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">3 800,00</td><td class="num">3 800,00</td>
+            </tr>
+            <tr>
+              <td class="kod">F/04</td>
+              <td class="przedmiot"><span class="nazwa">Projektor efektów świetlnych z zestawem tarcz</span><span class="param">Projektor obrazów ruchomych z wymiennymi tarczami — min. 4 tarcze o zróżnicowanej dynamice, w tym co najmniej jedna o ruchu wolnym, przeznaczona do wyciszania. Regulacja prędkości. Źródło światła bez efektu stroboskopowego.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span><br>brak migotania — wymóg dla typu D</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">850,00</td><td class="num">850,00</td>
+            </tr>
+            <tr>
+              <td class="kod">F/05</td>
+              <td class="przedmiot"><span class="nazwa">Ścieżka i mata sensoryczna fakturowa</span><span class="param">Min. 8 modułów o zróżnicowanej fakturze i sprężystości, spody antypoślizgowe, moduły łączone bez elementów wystających. Materiał zmywalny i dezynfekowalny. Wraz z workiem transportowym.</span></td>
+              <td class="normy"><span class="n">PN-EN 71-1</span>, <span class="n">-3</span>, <span class="n">PN-EN ISO 21856</span></td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">1 100,00</td><td class="num">1 100,00</td>
+            </tr>
+            <tr>
+              <td class="kod">F/06</td>
+              <td class="przedmiot"><span class="nazwa">Parawan akustyczny mobilny</span><span class="param">Wymiary min. 120 × 180 cm, wypełnienie dźwiękochłonne o <strong>klasie pochłaniania min. C wg PN-EN ISO 11654</strong>, tkanina trudnopalna. Kółka z blokadą min. 2 szt., konstrukcja stateczna przy nacisku bocznym. Możliwość łączenia paneli w kąt prosty.</span></td>
+              <td class="normy"><span class="n">PN-EN ISO 11654</span>, <span class="n">PN-EN 1021-1/-2</span>, <span class="n">PN-EN 13501-1</span></td>
+              <td class="jm">szt.</td><td class="num">2</td><td class="num">1 250,00</td><td class="num">2 500,00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="6">Razem grupa F (netto)</td><td class="num">11 550,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- GRUPA G -->
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Grupa G — Wyposażenie użytkowe, gospodarcze i materiały eksploatacyjne
+            <span class="cpv">CPV: 39221000-7 Sprzęt kuchenny · 39711100-0 Chłodziarki · 39713430-6 Odkurzacze · 44613800-8 Pojemniki na odpady · 18143000-3 Akcesoria ochronne</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Kod</th><th>Przedmiot i parametry minimalne</th><th>Normy i dokumenty</th><th>J.m.</th><th class="num">Ilość</th><th class="num">Cena jedn. netto</th><th class="num">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kod">G/01</td>
+              <td class="przedmiot"><span class="nazwa">Zlewozmywak dwukomorowy ze stali nierdzewnej</span><span class="param">Dwie komory z ociekaczem, stal nierdzewna gatunku odpornego na korozję, wygłuszenie spodu. <strong>Bateria stojąca z dźwignią przedłużoną, obsługiwana przedramieniem</strong>, z wylewką wyciąganą i ogranicznikiem temperatury wody ciepłej do 43 °C. Syfon z odstojnikiem umożliwiającym wychwyt zawiesin po pracach ceramicznych. Wraz z montażem w blacie poz. B/04.</span></td>
+              <td class="normy">rozp. <span class="n">(WE) 1935/2004</span>, <span class="n">PN-EN 13310</span><br>art. 100 PZP — obsługa jedną ręką</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">1 450,00</td><td class="num">1 450,00</td>
+            </tr>
+            <tr>
+              <td class="kod">G/02</td>
+              <td class="przedmiot"><span class="nazwa">Czajnik bezprzewodowy z zabezpieczeniem</span><span class="param">Pojemność min. 1,5 l, obudowa zewnętrzna nienagrzewająca się, <strong>zabezpieczenie przed pracą bez wody i automatyczne wyłączenie po zagotowaniu</strong>, podstawa z blokadą przed zsunięciem. Wskaźnik poziomu wody czytelny, kontrastowy.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 60335-1</span>, <span class="n">-2-15</span>, rozp. <span class="n">(WE) 1935/2004</span></td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">190,00</td><td class="num">190,00</td>
+            </tr>
+            <tr>
+              <td class="kod">G/03</td>
+              <td class="przedmiot"><span class="nazwa">Chłodziarka podblatowa</span><span class="param">Pojemność ok. 100 l, klasa efektywności energetycznej min. E, poziom hałasu maks. 40 dB(A) — wymóg akustyczny strefy wyciszenia. Przeznaczenie: przechowywanie materiałów wymagających chłodzenia (masy, kleje) oraz napojów uczestników. Drzwi z możliwością zmiany strony otwierania.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 60335-2-24</span><br>etykieta energetyczna, karta produktu</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">1 250,00</td><td class="num">1 250,00</td>
+            </tr>
+            <tr>
+              <td class="kod">G/04</td>
+              <td class="przedmiot"><span class="nazwa">Odkurzacz przemysłowy do pracy na mokro i sucho</span><span class="param">Pojemność zbiornika min. 30 l, konstrukcja umożliwiająca zbieranie <strong>pyłów drobnych i rozlanych cieczy</strong>, filtracja min. klasy M, gniazdo synchroniczne do podłączenia elektronarzędzia, wąż min. 3 m, komplet ssaw. Kółka z blokadą.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 60335-2-2</span>, <span class="n">PN-EN 60335-2-69</span> (klasa pyłu M)</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">990,00</td><td class="num">990,00</td>
+            </tr>
+            <tr>
+              <td class="kod">G/05</td>
+              <td class="przedmiot"><span class="nazwa">Wózek serwisowy dwupółkowy</span><span class="param">Konstrukcja z tworzywa lub stali malowanej proszkowo, dwie półki z obrzeżem zabezpieczającym przed zsunięciem, nośność min. 100 kg, kółka z blokadą min. 2 szt., uchwyt na wysokości umożliwiającej prowadzenie oburącz.</span></td>
+              <td class="normy"><span class="n">PN-EN 16121</span> (analogicznie — stateczność)</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">620,00</td><td class="num">620,00</td>
+            </tr>
+            <tr>
+              <td class="kod">G/06</td>
+              <td class="przedmiot"><span class="nazwa">Zestaw do selektywnej zbiórki odpadów</span><span class="param">Cztery pojemniki po min. 30 l w kolorach frakcji obowiązujących w gminie, z pokrywami uchylnymi i <strong>oznakowaniem tekstowo-obrazkowym spójnym z systemem z poz. E/06</strong> — pojemniki są jednocześnie narzędziem treningu umiejętności praktycznych. Stelaż wspólny lub pojemniki wolnostojące.</span></td>
+              <td class="normy">ustawa o utrzymaniu czystości i porządku w gminach; regulamin gminny</td>
+              <td class="jm">kpl.</td><td class="num">2</td><td class="num">420,00</td><td class="num">840,00</td>
+            </tr>
+            <tr>
+              <td class="kod">G/07</td>
+              <td class="przedmiot"><span class="nazwa">Pojemnik na odpady niebezpieczne</span><span class="param">Pojemność min. 30 l, pokrywa uchylana nożnie, wkład wyjmowany, oznakowanie zgodne z klasyfikacją odpadów. Przeznaczenie: pozostałości farb, klejów, glazur, zużyte materiały ścierne i chemia warsztatowa.</span></td>
+              <td class="normy">ustawa o odpadach; rozp. w sprawie katalogu odpadów; CLP</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">280,00</td><td class="num">280,00</td>
+            </tr>
+            <tr>
+              <td class="kod">G/08</td>
+              <td class="przedmiot"><span class="nazwa">Fartuch ochronny uczestnika</span><span class="param">Materiał zmywalny lub prany w 60 °C, <strong>zapięcie na rzep — bez wiązania z tyłu</strong> (samodzielne zakładanie), rękawy z gumką, kieszeń przednia. Trzy rozmiary w podziale uzgodnionym z zamawiającym na etapie realizacji.</span></td>
+              <td class="normy"><span class="n">PN-EN ISO 13688</span> (odzież ochronna — wymagania ogólne)</td>
+              <td class="jm">szt.</td><td class="num">24</td><td class="num">45,00</td><td class="num">1 080,00</td>
+            </tr>
+            <tr>
+              <td class="kod">G/09</td>
+              <td class="przedmiot"><span class="nazwa">Środki ochrony indywidualnej — zestaw startowy</span><span class="param">Okulary ochronne 6 par, rękawice robocze i chemoodporne w trzech rozmiarach, półmaski filtrujące FFP2 min. 50 szt., ochronniki słuchu nauszne 4 szt. (również jako pomoc w regulacji bodźców dla uczestników typu D), stojak na środki ochrony.</span></td>
+              <td class="normy"><span class="n">PN-EN 166</span>, <span class="n">PN-EN 388</span>, <span class="n">PN-EN 374</span>, <span class="n">PN-EN 149</span>, <span class="n">PN-EN 352-1</span><br>rozp. (UE) 2016/425 — ŚOI, kategoria wg deklaracji</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">680,00</td><td class="num">680,00</td>
+            </tr>
+            <tr>
+              <td class="kod">G/10</td>
+              <td class="przedmiot"><span class="nazwa">Materiały eksploatacyjne — zestaw startowy na 12 miesięcy</span><span class="param">Farby plakatowe, akrylowe i do malowania palcami; papier rysunkowy i techniczny w formatach A3–A1; bloki, brystole, tektura falista; kleje bezrozpuszczalnikowe; masy plastyczne i glina samoutwardzalna; włóczki, filc, tkaniny; pędzle, nożyczki (w tym min. 6 par nożyczek wspomaganych sprężyną), przybory kreślarskie. <strong>Wszystkie materiały bezpieczne przy kontakcie ze skórą i błonami śluzowymi, z kartami charakterystyki w języku polskim.</strong> Szczegółowy wykaz ilościowy stanowi Załącznik 1b.</span></td>
+              <td class="normy"><span class="n">PN-EN 71-3</span>, <span class="n">PN-EN 71-7</span>, REACH, CLP<br>karty charakterystyki obowiązkowe</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">4 500,00</td><td class="num">4 500,00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="6">Razem grupa G (netto)</td><td class="num">11 880,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- GRUPA H -->
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Grupa H — Bezpieczeństwo, ochrona przeciwpożarowa i pierwsza pomoc
+            <span class="cpv">CPV: 35111300-8 Gaśnice · 33141623-3 Zestawy pierwszej pomocy · 34928470-3 Elementy oznakowania · 35121700-5 Systemy alarmowe</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Kod</th><th>Przedmiot i parametry minimalne</th><th>Normy i dokumenty</th><th>J.m.</th><th class="num">Ilość</th><th class="num">Cena jedn. netto</th><th class="num">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kod">H/01</td>
+              <td class="przedmiot"><span class="nazwa">Gaśnica proszkowa GP-4x ABC</span><span class="param">Masa środka gaśniczego min. 4 kg, skuteczność gaśnicza min. 21A 113B C, manometr kontrolny, wieszak ścienny w komplecie. <strong>Legalizacja i przegląd aktualne na dzień odbioru</strong>, z terminem ważności nie krótszym niż 11 miesięcy.</span></td>
+              <td class="normy"><span class="n">PN-EN 3-7</span><br>świadectwo dopuszczenia CNBOP-PIB</td>
+              <td class="jm">szt.</td><td class="num">2</td><td class="num">190,00</td><td class="num">380,00</td>
+            </tr>
+            <tr>
+              <td class="kod">H/02</td>
+              <td class="przedmiot"><span class="nazwa">Koc gaśniczy w kasecie</span><span class="param">Wymiary min. 120 × 180 cm, kaseta ścienna z szybkim wyciągnięciem za dwa uchwyty, oznakowanie fotoluminescencyjne.</span></td>
+              <td class="normy"><span class="n">PN-EN 1869</span><br>świadectwo dopuszczenia CNBOP-PIB</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">120,00</td><td class="num">120,00</td>
+            </tr>
+            <tr>
+              <td class="kod">H/03</td>
+              <td class="przedmiot"><span class="nazwa">Apteczka zakładowa z wyposażeniem</span><span class="param">Skrzynka ścienna z wyposażeniem w zakresie odpowiadającym normie DIN 13157, uzupełniona o: koc ratunkowy, maseczkę do sztucznego oddychania, zestaw do przemywania oczu, opatrunki na oparzenia. Instrukcja pierwszej pomocy w formie obrazkowej oraz wykaz zawartości z datami ważności.</span></td>
+              <td class="normy"><span class="n">DIN 13157</span> lub równoważna<br>rozp. w sprawie ogólnych przepisów BHP</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">340,00</td><td class="num">340,00</td>
+            </tr>
+            <tr>
+              <td class="kod">H/04</td>
+              <td class="przedmiot"><span class="nazwa">Znaki ewakuacyjne i przeciwpożarowe</span><span class="param">Komplet znaków fotoluminescencyjnych: kierunki ewakuacji, wyjście ewakuacyjne, lokalizacja gaśnicy i koca, apteczka, przycisk przyzywowy. Materiał sztywny PVC, mocowanie zgodnie z instrukcją bezpieczeństwa pożarowego obiektu.</span></td>
+              <td class="normy"><span class="n">PN-EN ISO 7010</span>, <span class="n">PN-N-01256</span><br>zgodność z IBP obiektu</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">380,00</td><td class="num">380,00</td>
+            </tr>
+            <tr>
+              <td class="kod">H/05</td>
+              <td class="przedmiot"><span class="nazwa">Oznakowanie stanowisk i instrukcje BHP pracowni</span><span class="param">Tablice z instrukcjami stanowiskowymi dla stanowisk: szycia, wycinarki termicznej, narzędzi ręcznych, zlewozmywaka. <strong>Wersja tekstowa oraz równoległa wersja obrazkowa w standardzie ETR</strong>, umożliwiająca samodzielne korzystanie przez uczestników. Materiał sztywny, zmywalny.</span></td>
+              <td class="normy">rozp. w sprawie ogólnych przepisów BHP<br><span class="n">PN-EN ISO 7010</span>; standard ETR</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">450,00</td><td class="num">450,00</td>
+            </tr>
+            <tr>
+              <td class="kod">H/06</td>
+              <td class="przedmiot"><span class="nazwa">Bezprzewodowy system przyzywowy</span><span class="param">Min. 2 przyciski przyzywowe (jeden na wysokości 90–110 cm przy stanowiskach, jeden w strefie wyciszenia) oraz odbiornik z sygnalizacją dźwiękową i optyczną w pomieszczeniu personelu. Zasięg min. 100 m w budynku, sygnalizacja rozładowania baterii, przycisk o dużej powierzchni z aktywacją małą siłą nacisku.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span>, <span class="n">PN-EN 300 220</span><br>art. 100 PZP — dostępność obsługi</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">1 400,00</td><td class="num">1 400,00</td>
+            </tr>
+            <tr>
+              <td class="kod">H/07</td>
+              <td class="przedmiot"><span class="nazwa">Zabezpieczenia mechaniczne pomieszczenia</span><span class="param">Zaślepki gniazd elektrycznych dostępnych dla uczestników, narożniki ochronne na krawędzie mebli i ścian, blokady szuflad i drzwiczek, ochraniacze zawiasów drzwi (zabezpieczenie przed przycięciem palców), stopery drzwi. Montaż w komplecie.</span></td>
+              <td class="normy">rozp. w sprawie ogólnych przepisów BHP<br><span class="n">PN-EN 71-1</span> (materiały dostępne)</td>
+              <td class="jm">kpl.</td><td class="num">1</td><td class="num">520,00</td><td class="num">520,00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="6">Razem grupa H (netto)</td><td class="num">3 590,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- GRUPA I -->
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Grupa I — Oświetlenie, tekstylia i doposażenie wnętrza
+            <span class="cpv">CPV: 31500000-1 Urządzenia oświetleniowe · 39515400-9 Rolety · 30195000-2 Tablice · 39298900-6 Różne wyroby dekoracyjne</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Kod</th><th>Przedmiot i parametry minimalne</th><th>Normy i dokumenty</th><th>J.m.</th><th class="num">Ilość</th><th class="num">Cena jedn. netto</th><th class="num">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kod">I/01</td>
+              <td class="przedmiot"><span class="nazwa">Roleta okienna zaciemniająca</span><span class="param">System kasetowy z prowadnicami bocznymi, <strong>stopień zaciemnienia min. 95 %</strong> — warunek pracy z projektorem efektów świetlnych i wyciszania. Tkanina trudnopalna, zmywalna. <strong>Mechanizm łańcuszkowy z ogranicznikiem — łańcuszek z rozłączanym elementem bezpieczeństwa.</strong> Pomiar z natury po stronie wykonawcy.</span></td>
+              <td class="normy"><span class="n">PN-EN 13120</span>, <span class="n">PN-EN 13501-1</span><br>bezpieczeństwo sznurów — <span class="n">PN-EN 13120</span> zał.</td>
+              <td class="jm">szt.</td><td class="num">4</td><td class="num">480,00</td><td class="num">1 920,00</td>
+            </tr>
+            <tr>
+              <td class="kod">I/02</td>
+              <td class="przedmiot"><span class="nazwa">Oprawa oświetleniowa LED nastropowa</span><span class="param">Strumień świetlny dobrany do uzyskania min. 300 lx na płaszczyźnie pracy, temperatura barwowa 4000 K, <strong>UGR ≤ 19</strong>, <strong>R<sub>a</sub> ≥ 80</strong>, <strong>współczynnik tętnienia &lt; 5 %</strong> (wymóg krytyczny dla uczestników typu A i D). Klosz mikropryzmatyczny. Wraz z montażem i podłączeniem do istniejącej instalacji.</span></td>
+              <td class="normy"><span class="n">PN-EN 12464-1</span>, <span class="n">PN-EN 60598-1</span><br>obliczenia fotometryczne po stronie wykonawcy</td>
+              <td class="jm">szt.</td><td class="num">6</td><td class="num">320,00</td><td class="num">1 920,00</td>
+            </tr>
+            <tr>
+              <td class="kod">I/03</td>
+              <td class="przedmiot"><span class="nazwa">Lampa stanowiskowa z ramieniem regulowanym</span><span class="param">Doświetlenie stanowisk prac precyzyjnych do min. 500 lx. Ramię przegubowe, mocowanie zaciskiem do blatu, klosz nieoślepiający, źródło LED bez migotania, wyłącznik na obudowie dostępny dla uczestnika.</span></td>
+              <td class="normy"><span class="n">PN-EN 12464-1</span>, <span class="n">PN-EN 60598-2-4</span></td>
+              <td class="jm">szt.</td><td class="num">4</td><td class="num">240,00</td><td class="num">960,00</td>
+            </tr>
+            <tr>
+              <td class="kod">I/04</td>
+              <td class="przedmiot"><span class="nazwa">Tablica korkowa 120 × 90 cm</span><span class="param">Korek naturalny gr. min. 8 mm w ramie aluminiowej z narożnikami zabezpieczonymi, montaż ścienny w komplecie. Do ekspozycji prac uczestników.</span></td>
+              <td class="normy"><span class="n">PN-EN 14434</span></td>
+              <td class="jm">szt.</td><td class="num">2</td><td class="num">260,00</td><td class="num">520,00</td>
+            </tr>
+            <tr>
+              <td class="kod">I/05</td>
+              <td class="przedmiot"><span class="nazwa">Tablica suchościeralna magnetyczna 200 × 100 cm</span><span class="param">Powierzchnia ceramiczna lub lakierowana o podwyższonej odporności na ścieranie, gwarancja na powierzchnię min. 10 lat, rama aluminiowa z półką na przybory, montaż ścienny w komplecie. Komplet markerów suchościeralnych bezzapachowych i gąbka magnetyczna.</span></td>
+              <td class="normy"><span class="n">PN-EN 14434</span><br>markery — REACH, bez rozpuszczalników aromatycznych</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">890,00</td><td class="num">890,00</td>
+            </tr>
+            <tr>
+              <td class="kod">I/06</td>
+              <td class="przedmiot"><span class="nazwa">Lustro bezpieczne 100 × 180 cm</span><span class="param">Szkło z <strong>folią zabezpieczającą przed rozpryskiem odłamków</strong> lub lustro akrylowe. Montaż na stałe do ściany, krawędzie w profilu osłaniającym. Przeznaczenie: trening autoprezentacji i elementy treningu higienicznego.</span></td>
+              <td class="normy"><span class="n">PN-EN 12600</span> (odporność na uderzenie), <span class="n">PN-EN 1036</span></td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">720,00</td><td class="num">720,00</td>
+            </tr>
+            <tr>
+              <td class="kod">I/07</td>
+              <td class="przedmiot"><span class="nazwa">Zegar ścienny kontrastowy</span><span class="param">Średnica min. 30 cm, cyfry arabskie pełne, wysoki kontrast wskazówek wobec tarczy, <strong>mechanizm bezszelestny (płynny sekundnik)</strong> — wymóg akustyczny dla uczestników typu A i D.</span></td>
+              <td class="normy">art. 6 ustawy o dostępności — czytelność informacji</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">120,00</td><td class="num">120,00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="6">Razem grupa I (netto)</td><td class="num">7 050,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="rail">
+      <div class="uwaga">
+        <span class="label">Poza zakresem tego zamówienia</span>
+        <p>Świadomie <strong>nie ujęto</strong> w niniejszym OPZ: wykładziny podłogowej i innych robót wykończeniowych, doprowadzenia instalacji wod.-kan. i obwodów dedykowanych, wentylacji mechanicznej stanowiska ceramicznego oraz wyposażenia pozostałych pomieszczeń ośrodka. Pozycje te należą do odrębnych postępowań — ich włączenie do dostawy mebli prowadziłoby do nieuprawnionego łączenia dostawy z robotą budowlaną i zawężenia kręgu wykonawców.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= § 9 ================= -->
+  <section id="s9">
+    <h2 class="klauzula"><span class="sig">§ 9</span><span>Zakres objęty prawem opcji</span></h2>
+    <div class="rail">
+      <p>Zamawiający przewiduje skorzystanie z prawa opcji na podstawie art. 441 ustawy PZP. Uruchomienie opcji zależy od potwierdzenia dostępności środków po rozstrzygnięciu wszystkich części zamówienia na wyposażenie ośrodka oraz od liczby uczestników zakwalifikowanych do zajęć ceramicznych i tekstylnych.</p>
+      <p>Wykonawca wycenia zakres opcjonalny obligatoryjnie — brak wyceny skutkuje odrzuceniem oferty. Uruchomienie opcji następuje jednostronnym oświadczeniem zamawiającego złożonym <strong>nie później niż 4 miesiące od dnia zawarcia umowy</strong>, po cenach jednostkowych z oferty. Nieskorzystanie z opcji nie rodzi roszczeń wykonawcy.</p>
+    </div>
+
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Zakres opcjonalny — stanowisko ceramiczne i rozszerzenie wyposażenia
+            <span class="cpv">CPV: 42942000-1 Piece · 37820000-2 Wyroby artystyczne · 30213100-6 Komputery przenośne · 31500000-1 Urządzenia oświetleniowe</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Kod</th><th>Przedmiot i parametry minimalne</th><th>Normy i dokumenty</th><th>J.m.</th><th class="num">Ilość</th><th class="num">Cena jedn. netto</th><th class="num">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kod">O/01</td>
+              <td class="przedmiot"><span class="nazwa">Piec ceramiczny komorowy 40 l</span><span class="param">Pojemność komory min. 40 l, temperatura maks. min. 1280 °C, sterownik programowalny z krzywymi wypału, <strong>blokada otwarcia w trakcie pracy</strong>, obudowa zewnętrzna o temperaturze bezpiecznej przy dotknięciu, wentylacja komory. Wymaga obwodu dedykowanego i wentylacji mechanicznej pomieszczenia — <strong>uruchomienie opcji dopuszczalne wyłącznie po odbiorze tych instalacji</strong>. Wraz z półkami, słupkami i rozruchem.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 60335-1</span>, <span class="n">PN-EN 60519-1/-2</span><br>protokół rozruchu i pomiarów elektrycznych</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">12 500,00</td><td class="num">12 500,00</td>
+            </tr>
+            <tr>
+              <td class="kod">O/02</td>
+              <td class="przedmiot"><span class="nazwa">Koło garncarskie elektryczne</span><span class="param">Napęd elektryczny z <strong>płynną regulacją nożną i możliwością ograniczenia prędkości maksymalnej</strong>, tarcza min. 25 cm, misa ochronna zdejmowana, praca w obu kierunkach obrotu. Wysokość umożliwiająca pracę na siedząco na krześle z podłokietnikami. Wyłącznik awaryjny.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 60335-1</span><br>deklaracja zgodności UE, CE</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">5 900,00</td><td class="num">5 900,00</td>
+            </tr>
+            <tr>
+              <td class="kod">O/03</td>
+              <td class="przedmiot"><span class="nazwa">Drugi komputer terapeutyczny</span><span class="param">Parametry tożsame z poz. D/02. Uruchamiane przy liczbie uczestników zajęć poznawczych przekraczającej 12 osób w cyklu.</span></td>
+              <td class="normy">jak D/02</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">3 900,00</td><td class="num">3 900,00</td>
+            </tr>
+            <tr>
+              <td class="kod">O/04</td>
+              <td class="przedmiot"><span class="nazwa">Panel światłowodowy z wiązką</span><span class="param">Wiązka min. 150 włókien o długości min. 200 cm, źródło światła zimne (bez nagrzewania włókien), płynna zmiana barwy, sterowanie pilotem i przyciskiem przyczynowo-skutkowym. Mocowanie źródła poza zasięgiem uczestnika.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 62368-1</span>, <span class="n">PN-EN 60598</span></td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">2 900,00</td><td class="num">2 900,00</td>
+            </tr>
+            <tr>
+              <td class="kod">O/05</td>
+              <td class="przedmiot"><span class="nazwa">Prasa termotransferowa A3</span><span class="param">Powierzchnia robocza min. 38 × 38 cm, regulacja temperatury i czasu, <strong>obudowa chroniąca przed kontaktem z płytą grzejną</strong>, sygnalizacja końca cyklu, automatyczne otwarcie lub odciążenie dźwigni. Do ergoterapii — wykonywanie nadruków na tkaninach.</span></td>
+              <td class="normy"><span class="n">PN-EN IEC 60335-1</span><br>ocena ryzyka stanowiska po stronie zamawiającego</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">2 300,00</td><td class="num">2 300,00</td>
+            </tr>
+            <tr>
+              <td class="kod">O/06</td>
+              <td class="przedmiot"><span class="nazwa">Trzeci parawan akustyczny</span><span class="param">Parametry tożsame z poz. F/06. Rozszerzenie strefy wyciszenia do dwóch stanowisk niezależnych.</span></td>
+              <td class="normy">jak F/06</td>
+              <td class="jm">szt.</td><td class="num">1</td><td class="num">2 450,00</td><td class="num">2 450,00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="6">Razem zakres opcjonalny (netto)</td><td class="num">29 950,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= § 10 ================= -->
+  <section id="s10">
+    <h2 class="klauzula"><span class="sig">§ 10</span><span>Zestawienie wartości szacunkowej</span></h2>
+
+    <div class="bleed">
+      <div class="scroller">
+        <table>
+          <caption>Rekapitulacja grup asortymentowych</caption>
+          <thead>
+            <tr>
+              <th>Grupa</th><th>Nazwa</th><th class="num">Pozycji</th><th class="num">Wartość netto</th><th class="num">VAT 23 %</th><th class="num">Wartość brutto</th><th class="num">Udział</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="kod">A</td><td>Meble stanowisk terapeutycznych</td><td class="num">6</td><td class="num">26 700,00</td><td class="num">6 141,00</td><td class="num">32 841,00</td><td class="num">19,2 %</td></tr>
+            <tr><td class="kod">B</td><td>Meble do przechowywania i organizacji</td><td class="num">6</td><td class="num">15 280,00</td><td class="num">3 514,40</td><td class="num">18 794,40</td><td class="num">11,0 %</td></tr>
+            <tr><td class="kod">C</td><td>Wyposażenie arteterapii i ergoterapii</td><td class="num">7</td><td class="num">14 400,00</td><td class="num">3 312,00</td><td class="num">17 712,00</td><td class="num">10,4 %</td></tr>
+            <tr><td class="kod">D</td><td>Sprzęt ICT, multimedia, komunikacja wspomagająca</td><td class="num">6</td><td class="num">31 350,00</td><td class="num">7 210,50</td><td class="num">38 560,50</td><td class="num">22,5 %</td></tr>
+            <tr><td class="kod">E</td><td>Pomoce terapeutyczne i dydaktyczne</td><td class="num">8</td><td class="num">17 280,00</td><td class="num">3 974,40</td><td class="num">21 254,40</td><td class="num">12,4 %</td></tr>
+            <tr><td class="kod">F</td><td>Strefa wyciszenia i stymulacji sensorycznej</td><td class="num">6</td><td class="num">11 550,00</td><td class="num">2 656,50</td><td class="num">14 206,50</td><td class="num">8,3 %</td></tr>
+            <tr><td class="kod">G</td><td>Wyposażenie użytkowe, gospodarcze i eksploatacja</td><td class="num">10</td><td class="num">11 880,00</td><td class="num">2 732,40</td><td class="num">14 612,40</td><td class="num">8,5 %</td></tr>
+            <tr><td class="kod">H</td><td>Bezpieczeństwo, ppoż. i pierwsza pomoc</td><td class="num">7</td><td class="num">3 590,00</td><td class="num">825,70</td><td class="num">4 415,70</td><td class="num">2,6 %</td></tr>
+            <tr><td class="kod">I</td><td>Oświetlenie, tekstylia i doposażenie wnętrza</td><td class="num">7</td><td class="num">7 050,00</td><td class="num">1 621,50</td><td class="num">8 671,50</td><td class="num">5,1 %</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">Zamówienie podstawowe</td><td class="num">63</td><td class="num">139 080,00</td><td class="num">31 988,40</td><td class="num">171 068,40</td><td class="num">100 %</td></tr>
+            <tr><td colspan="2">Zakres objęty prawem opcji (§ 9)</td><td class="num">6</td><td class="num">29 950,00</td><td class="num">6 888,50</td><td class="num">36 838,50</td><td class="num">—</td></tr>
+            <tr><td colspan="2">Wartość maksymalna zamówienia</td><td class="num">69</td><td class="num">169 030,00</td><td class="num">38 876,90</td><td class="num">207 906,90</td><td class="num">—</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="rail">
+      <div class="nota">
+        <span class="label">Ustalenie wartości zamówienia</span>
+        <p>Wartość szacunkową ustalono z należytą starannością na podstawie rozeznania rynku — analizy ofert katalogowych i cenników co najmniej trzech dostawców dla każdej pozycji o wartości przekraczającej 1 000 zł netto. <strong>Do wartości zamówienia wlicza się wartość maksymalną, tj. z uwzględnieniem prawa opcji</strong> (art. 31 ust. 2 PZP) — czyli 169 030,00 zł netto. Notatka z rozeznania rynku wraz z datami pozyskania ofert stanowi Załącznik 4 i musi zostać sporządzona przed wszczęciem postępowania.</p>
+        <p>Wartość netto zamówienia przekracza próg 130 000 zł, o którym mowa w art. 2 ust. 1 pkt 1 ustawy PZP — postępowanie prowadzi się w oparciu o przepisy ustawy.</p>
+      </div>
+      <div class="uwaga">
+        <span class="label">Stawka VAT — do rozstrzygnięcia przez zamawiającego</span>
+        <p>Przyjęto jednolitą stawkę 23 % dla całości zamówienia. Część pozycji — w szczególności <span class="mono">A/04</span>, <span class="mono">D/05</span> i elementy <span class="mono">F/02</span> — może kwalifikować się do stawki obniżonej jako wyroby medyczne lub produkty dla osób z niepełnosprawnościami. Kwalifikację przesądza status wyrobu nadany przez wytwórcę i obowiązujące przepisy podatkowe; zaleca się rozstrzygnięcie tej kwestii przed publikacją ogłoszenia i wskazanie w formularzu cenowym, że stawkę VAT określa wykonawca na własną odpowiedzialność.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= § 11 ================= -->
+  <section id="s11">
+    <h2 class="klauzula"><span class="sig">§ 11</span><span>Miejsce zamówienia w budżecie 500 000 zł</span></h2>
+    <div class="rail">
+      <p>Niniejszy OPZ obejmuje jedno z jedenastu zadań składających się na wyposażenie całego ośrodka. Poniższe zestawienie służy zamawiającemu do kontroli sumy zobowiązań — jest to <strong>dokument planistyczny gminy, nie element SWZ</strong>.</p>
+    </div>
+
+    <div class="budzet rail" style="max-width: 780px;">
+      <div class="wiersz">
+        <span class="etykieta">Pracownia wielofunkcyjna — <strong>niniejszy OPZ</strong>, zamówienie podstawowe<span class="tor"><i style="width:100%"></i></span></span>
+        <span class="kwota">171 100</span>
+      </div>
+      <div class="wiersz">
+        <span class="etykieta">Sala rehabilitacji i terapii ruchowej<span class="tor"><i style="width:33.9%"></i></span></span>
+        <span class="kwota">58 000</span>
+      </div>
+      <div class="wiersz">
+        <span class="etykieta">Pracownia kulinarna — trening kulinarny<span class="tor"><i style="width:32.7%"></i></span></span>
+        <span class="kwota">56 000</span>
+      </div>
+      <div class="wiersz">
+        <span class="etykieta">Jadalnia i ogólnodostępna sala spotkań<span class="tor"><i style="width:22.8%"></i></span></span>
+        <span class="kwota">39 000</span>
+      </div>
+      <div class="wiersz">
+        <span class="etykieta">Część administracyjno-biurowa i socjalna personelu<span class="tor"><i style="width:18.1%"></i></span></span>
+        <span class="kwota">31 000</span>
+      </div>
+      <div class="wiersz">
+        <span class="etykieta">Pracownia komputerowa i trening umiejętności społecznych<span class="tor"><i style="width:15.2%"></i></span></span>
+        <span class="kwota">26 000</span>
+      </div>
+      <div class="wiersz">
+        <span class="etykieta">Szatnia, hol, komunikacja — dostępność informacyjno-komunikacyjna<span class="tor"><i style="width:14.0%"></i></span></span>
+        <span class="kwota">24 000</span>
+      </div>
+      <div class="wiersz">
+        <span class="etykieta">Łazienka treningowa — trening higieniczny i pralniczy<span class="tor"><i style="width:13.4%"></i></span></span>
+        <span class="kwota">23 000</span>
+      </div>
+      <div class="wiersz">
+        <span class="etykieta">Pomieszczenie wyciszenia z miejscem do leżenia<span class="tor"><i style="width:12.3%"></i></span></span>
+        <span class="kwota">21 000</span>
+      </div>
+      <div class="wiersz">
+        <span class="etykieta">Pokój poradnictwa indywidualnego<span class="tor"><i style="width:8.8%"></i></span></span>
+        <span class="kwota">15 000</span>
+      </div>
+      <div class="wiersz">
+        <span class="etykieta">Rezerwa zamawiającego — w tym pokrycie prawa opcji z § 9<span class="tor rezerwa"><i style="width:21.0%"></i></span></span>
+        <span class="kwota">35 900</span>
+      </div>
+      <div class="wiersz suma">
+        <span class="etykieta">Razem budżet wyposażenia ośrodka (brutto)</span>
+        <span class="kwota">500 000</span>
+      </div>
+    </div>
+
+    <div class="rail">
+      <div class="nota">
+        <span class="label">Dlaczego pracownia wielofunkcyjna to 34 % budżetu</span>
+        <p>Udział jest wyższy niż w pozostałych pomieszczeniach z trzech powodów: pracownia jest największym pomieszczeniem terapeutycznym i obsługuje wszystkie cztery typy uczestników; pochłania większość nakładów na sprzęt teleinformatyczny i komunikację wspomagającą całego ośrodka (grupa D — 22,5 % wartości zadania); zawiera roczny zapas materiałów eksploatacyjnych, które w pozostałych pomieszczeniach nie występują lub są marginalne.</p>
+        <p>Rezerwa w wysokości 35 900 zł (7,2 % budżetu) pokrywa prawo opcji z <a href="#s9">§ 9</a> w kwocie 36 838,50 zł brutto jedynie częściowo. Uruchomienie pełnego zakresu opcji wymaga oszczędności poprzetargowych na innych zadaniach — dlatego termin decyzji o opcji wyznaczono na 4 miesiąc od zawarcia umowy, po rozstrzygnięciu pozostałych postępowań.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= § 12 ================= -->
+  <section id="s12">
+    <h2 class="klauzula"><span class="sig">§ 12</span><span>Dostawa, montaż i odbiór</span></h2>
+    <div class="rail">
+      <dl class="wymog">
+        <dt>12.1. Termin</dt>
+        <dd>Do <strong>45 dni kalendarzowych</strong> od dnia zawarcia umowy — z zastrzeżeniem, że termin stanowi kryterium oceny ofert (<a href="#s14">§ 14</a>) i może zostać skrócony przez wykonawcę do 30 dni. Termin dłuższy niż 45 dni skutkuje odrzuceniem oferty jako niezgodnej z warunkami zamówienia.</dd>
+
+        <dt>12.2. Projekt rozmieszczenia</dt>
+        <dd>W terminie 10 dni od zawarcia umowy wykonawca przedkłada do akceptacji: rzut pracowni z rozmieszczeniem wyposażenia w skali, potwierdzenie zachowania ciągów komunikacyjnych i pól manewrowych z <a href="#s3">§ 3</a> oraz obliczenia fotometryczne dla poz. <span class="mono">I/02</span> i <span class="mono">I/03</span>. Zamawiający wnosi uwagi w terminie 5 dni roboczych.</dd>
+
+        <dt>12.3. Zakres świadczenia</dt>
+        <dd>Cena obejmuje: transport na koszt i ryzyko wykonawcy, wniesienie do pomieszczenia, montaż, ustawienie i wypoziomowanie, <strong>kotwienie mebli wysokich do ścian</strong>, podłączenie i uruchomienie urządzeń, montaż elementów ściennych (tablice, lustro, rolety, oprawy, znaki, przycisk przyzywowy), konfigurację sprzętu teleinformatycznego wraz z instalacją oprogramowania i aktywacją licencji, usunięcie i zagospodarowanie wszystkich opakowań oraz uprzątnięcie pomieszczenia.</dd>
+
+        <dt>12.4. Gospodarka opakowaniami</dt>
+        <dd>Wykonawca zabiera opakowania w dniu montażu i zagospodarowuje je we własnym zakresie, zgodnie z ustawą o gospodarce opakowaniami i odpadami opakowaniowymi. Pozostawienie opakowań w obiekcie traktuje się jako nienależyte wykonanie umowy. Na żądanie zamawiającego wykonawca przedkłada dowód przekazania odpadów uprawnionemu odbiorcy.</dd>
+
+        <dt>12.5. Instruktaż</dt>
+        <dd>Instruktaż stanowiskowy dla personelu w wymiarze min. <strong>4 godzin</strong>, przeprowadzony w pracowni po zakończeniu montażu, obejmujący: obsługę i bezpieczne użytkowanie urządzeń z grup C, D i F, procedury czyszczenia i dezynfekcji, zasady regulacji mebli, obsługę oprogramowania komunikacji wspomagającej. Wykonawca przekazuje materiały instruktażowe w wersji papierowej i elektronicznej oraz listę obecności.</dd>
+
+        <dt>12.6. Odbiór</dt>
+        <dd>Odbiór jakościowo-ilościowy protokolarny, z udziałem kierownika ŚDS i przedstawiciela zamawiającego, w terminie 5 dni roboczych od zgłoszenia gotowości. Podstawą odbioru jest sprawdzenie zgodności z OPZ pozycja po pozycji oraz kompletność dokumentów z <a href="#s15">§ 15</a>. Stwierdzenie wad skutkuje odmową odbioru całości i wyznaczeniem terminu usunięcia wad nie dłuższego niż 7 dni; termin wykonania umowy uznaje się wówczas za dotrzymany dopiero z dniem podpisania protokołu bez zastrzeżeń.</dd>
+
+        <dt>12.7. Oznakowanie inwentarzowe</dt>
+        <dd>Wykonawca dostarcza zestawienie odbiorowe w formacie arkusza kalkulacyjnego, zawierające dla każdej pozycji: kod z OPZ, nazwę handlową, producenta, numer seryjny (gdy występuje), cenę jednostkową i okres gwarancji. Zestawienie stanowi podstawę wpisu do księgi inwentarzowej ośrodka.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= § 13 ================= -->
+  <section id="s13">
+    <h2 class="klauzula"><span class="sig">§ 13</span><span>Gwarancja i serwis</span></h2>
+    <div class="rail">
+      <dl class="wymog">
+        <dt>13.1. Okresy gwarancji — minimalne</dt>
+        <dd>Meble (grupy A, B): <strong>36 miesięcy</strong>, przy czym na konstrukcje stalowe i mechanizmy regulacji wysokości — <strong>60 miesięcy</strong>. Sprzęt teleinformatyczny i multimedialny (grupa D): <strong>36 miesięcy</strong>, dla monitora interaktywnego z gwarancją producenta świadczoną w miejscu instalacji. Urządzenia elektryczne (grupy C, F, G): <strong>24 miesiące</strong>. Pomoce terapeutyczne i wyposażenie pozostałe: <strong>24 miesiące</strong>. Materiały eksploatacyjne (<span class="mono">G/10</span>) — do upływu terminu przydatności deklarowanego przez producenta.</dd>
+
+        <dt>13.2. Reakcja serwisowa</dt>
+        <dd>Przyjmowanie zgłoszeń w dni robocze, kanałem elektronicznym i telefonicznym. Reakcja — kontakt i diagnoza — w ciągu <strong>48 godzin</strong> od zgłoszenia. Usunięcie wady w ciągu <strong>14 dni</strong> od zgłoszenia. Dla pozycji <span class="mono">D/01</span> oraz — w razie uruchomienia opcji — <span class="mono">O/01</span>, przy naprawie trwającej ponad 7 dni wykonawca zapewnia sprzęt zastępczy o parametrach nie gorszych.</dd>
+
+        <dt>13.3. Wymiana po naprawach</dt>
+        <dd>Trzykrotna nieskuteczna naprawa tego samego elementu uprawnia zamawiającego do żądania wymiany na nowy, wolny od wad, z odnowieniem biegu gwarancji.</dd>
+
+        <dt>13.4. Dostępność części i modułów</dt>
+        <dd>Wykonawca oświadcza dostępność części zamiennych oraz modułów uzupełniających systemu meblowego przez okres min. <strong>5 lat</strong> od dnia odbioru — warunek konieczny dla planowanej rozbudowy ośrodka o kolejne stanowiska.</dd>
+
+        <dt>13.5. Zabezpieczenie</dt>
+        <dd>Zabezpieczenie należytego wykonania umowy w wysokości 5 % ceny brutto, z czego 30 % pozostawia się na zabezpieczenie roszczeń z tytułu rękojmi. Rękojmia zrównana z okresem gwarancji dla danej grupy.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= § 14 ================= -->
+  <section id="s14">
+    <h2 class="klauzula"><span class="sig">§ 14</span><span>Kryteria oceny ofert</span></h2>
+    <div class="rail">
+      <p>Zamawiający jest jednostką sektora finansów publicznych, wobec czego cena nie może stanowić kryterium o wadze przekraczającej 60 %, chyba że określono standardy jakościowe odnoszące się do wszystkich istotnych cech przedmiotu zamówienia i wykazano w dokumentacji koszty cyklu życia — art. 246 ust. 2 ustawy PZP. Przyjęto wariant bezpieczny: cena o wadze 60 %.</p>
+    </div>
+
+    <div class="kryteria">
+      <div>
+        <span class="waga">60 %</span>
+        <span class="nazwa">Cena brutto</span>
+        <span class="opis">Wyliczana według wzoru proporcjonalnego wobec oferty najtańszej. Do oceny przyjmuje się cenę łączną obejmującą zamówienie podstawowe oraz zakres objęty prawem opcji.</span>
+      </div>
+      <div>
+        <span class="waga">20 %</span>
+        <span class="nazwa">Okres gwarancji na meble grup A i B</span>
+        <span class="opis">36 miesięcy — 0 pkt; 48 miesięcy — 10 pkt; 60 miesięcy — 20 pkt. Deklaracja poniżej 36 miesięcy skutkuje odrzuceniem oferty.</span>
+      </div>
+      <div>
+        <span class="waga">10 %</span>
+        <span class="nazwa">Termin dostawy i montażu</span>
+        <span class="opis">45 dni — 0 pkt; 38 dni — 5 pkt; 30 dni i mniej — 10 pkt. Skrócenie terminu nie zwalnia z obowiązku przedłożenia projektu rozmieszczenia.</span>
+      </div>
+      <div>
+        <span class="waga">10 %</span>
+        <span class="nazwa">Aspekty jakościowe i środowiskowe</span>
+        <span class="opis">Po 5 pkt za: certyfikat FSC lub PEFC (albo równoważny) dla materiałów drewnopochodnych grup A i B; sprawozdanie z badań akredytowanego laboratorium potwierdzające emisję formaldehydu w klasie E1 dla wszystkich płyt. Punkty przyznaje się na podstawie dokumentów złożonych wraz z ofertą.</span>
+      </div>
+    </div>
+
+    <div class="rail">
+      <div class="nota">
+        <span class="label">Podział na części — art. 91 PZP</span>
+        <p>Jeżeli gmina zdecyduje o objęciu jednym postępowaniem wyposażenia wszystkich pomieszczeń ośrodka, zaleca się podział na cztery części: <strong>(1) meble</strong>, <strong>(2) sprzęt teleinformatyczny i multimedialny</strong>, <strong>(3) pomoce terapeutyczne, sprzęt sensoryczny i wyposażenie specjalistyczne</strong>, <strong>(4) wyposażenie użytkowe, gospodarcze i bezpieczeństwa</strong>. Rynki dostawców tych czterech grup są rozłączne — brak podziału ogranicza dostęp małych i średnich przedsiębiorstw i wymaga uzasadnienia w protokole postępowania. Przy podziale należy dopuścić składanie ofert na wszystkie części, zachowując wymóg spójności systemowej z <a href="#s4">§ 4 ust. 4.6 i 4.7</a> w obrębie części pierwszej.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= § 15 ================= -->
+  <section id="s15">
+    <h2 class="klauzula"><span class="sig">§ 15</span><span>Dokumenty wymagane przy odbiorze</span></h2>
+    <div class="rail">
+      <p>Warunkiem podpisania protokołu odbioru bez zastrzeżeń jest przekazanie kompletu dokumentów w wersji papierowej oraz elektronicznej, uporządkowanych według kodów pozycji z <a href="#s8">§ 8</a>:</p>
+      <ol class="lettered">
+        <li>karty katalogowe wszystkich dostarczonych wyrobów, ze wskazaniem producenta i nazwy handlowej;</li>
+        <li>deklaracje zgodności UE i potwierdzenie oznakowania CE — dla wszystkich wyrobów objętych tym obowiązkiem;</li>
+        <li>sprawozdania z badań akredytowanych laboratoriów w zakresie wskazanym w <a href="#s5">§ 5</a> jako obowiązkowy — w szczególności wytrzymałość i stateczność mebli, trudnopalność tapicerki, emisja formaldehydu;</li>
+        <li>atesty higieniczne dla mebli i materiałów wykończeniowych;</li>
+        <li>karty charakterystyki (w języku polskim) dla wszystkich materiałów chemicznych z pozycji <span class="mono">G/10</span> i <span class="mono">E/02</span>;</li>
+        <li>świadectwa dopuszczenia CNBOP-PIB oraz protokoły przeglądu dla pozycji <span class="mono">H/01</span> i <span class="mono">H/02</span>;</li>
+        <li>instrukcje obsługi i konserwacji w języku polskim — w wersji papierowej dla urządzeń dostępnych dla uczestników;</li>
+        <li>karty gwarancyjne z określeniem okresu gwarancji, danych serwisu i kanałów zgłaszania awarii;</li>
+        <li>licencje na oprogramowanie wraz z potwierdzeniem ich przypisania do zamawiającego;</li>
+        <li>obliczenia fotometryczne potwierdzające parametry z <a href="#s5">§ 5</a> dla oświetlenia;</li>
+        <li>protokół pomiarów elektrycznych dla urządzeń podłączanych na stałe;</li>
+        <li>zestawienie odbiorowe w formacie arkusza kalkulacyjnego, o którym mowa w <a href="#s12">§ 12 ust. 12.7</a>;</li>
+        <li>protokół instruktażu personelu wraz z listą obecności;</li>
+        <li>dowód zagospodarowania odpadów opakowaniowych — na żądanie zamawiającego.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= § 16 ================= -->
+  <section id="s16">
+    <h2 class="klauzula"><span class="sig">§ 16</span><span>Uwagi metodyczne dla zamawiającego</span></h2>
+    <div class="rail">
+      <p>Dokument jest wzorcem przygotowanym do adaptacji, nie gotowym załącznikiem do publikacji. Przed wszczęciem postępowania należy wykonać poniższe czynności.</p>
+
+      <div class="uwaga">
+        <span class="label">Do uzupełnienia i weryfikacji</span>
+        <p><strong>1. Publikatory aktów prawnych.</strong> Sygnatury w <a href="#s2">§ 2</a> podano w formie opisowej. Przed publikacją należy zweryfikować aktualne numery Dziennika Ustaw i teksty jednolite — w szczególności rozporządzenia o środowiskowych domach samopomocy, które było wielokrotnie nowelizowane.</p>
+        <p><strong>2. Kody CPV.</strong> Kody przy każdej grupie mają charakter propozycji i wymagają potwierdzenia w obowiązującym Wspólnym Słowniku Zamówień. Kod główny zamówienia należy ustalić według pozycji o największej wartości.</p>
+        <p><strong>3. Numery norm.</strong> Normy przywołano w wersji aktualnej na dzień opracowania. Należy sprawdzić w katalogu Polskiego Komitetu Normalizacyjnego, czy nie zostały wycofane lub zastąpione — dotyczy to szczególnie norm meblowych serii PN-EN 16121/16122 i PN-EN 16139.</p>
+        <p><strong>4. Ceny jednostkowe.</strong> Wartości mają charakter szacunkowy i modelowy — służą pokazaniu proporcji budżetu. <strong>Nie stanowią rozeznania rynku w rozumieniu art. 28 PZP</strong> i nie mogą go zastąpić. Rozeznanie należy przeprowadzić samodzielnie, udokumentować i datować.</p>
+        <p><strong>5. Liczba uczestników i powierzchnia.</strong> Specyfikację skalowano dla pracowni ok. 45 m² obsługującej 10–12 osób jednocześnie. Przy innej liczbie uczestników należy przeliczyć ilości w grupach A, E i G oraz sprawdzić spełnienie wymaganego wskaźnika powierzchni przypadającej na uczestnika, wynikającego z rozporządzenia o ŚDS.</p>
+        <p><strong>6. Uzgodnienia zewnętrzne.</strong> Dokumentacja techniczna ośrodka podlega uzgodnieniom z właściwym wydziałem polityki społecznej urzędu wojewódzkiego (warunek dotacji na utworzenie ŚDS), rzeczoznawcą do spraw zabezpieczeń przeciwpożarowych oraz — w zakresie wymagań higienicznych — Państwową Inspekcją Sanitarną. Uzgodnienia należy uzyskać <strong>przed</strong> wszczęciem postępowania, ponieważ mogą wpłynąć na zakres wyposażenia.</p>
+        <p><strong>7. Stawka VAT.</strong> Kwestia wskazana w <a href="#s10">§ 10</a> wymaga rozstrzygnięcia przez służby finansowe gminy.</p>
+        <p><strong>8. Weryfikacja prawna.</strong> Przed publikacją całość powinien sprawdzić pracownik komórki zamówień publicznych gminy oraz radca prawny — w szczególności <a href="#s6">§ 6</a>, <a href="#s9">§ 9</a> i <a href="#s14">§ 14</a>, które najczęściej bywają przedmiotem odwołań.</p>
+      </div>
+
+      <h3>Załączniki do niniejszego OPZ</h3>
+      <ul>
+        <li><strong>Załącznik 1a</strong> — formularz cenowy w układzie kodów pozycji <span class="mono">A/01 – I/07</span> oraz <span class="mono">O/01 – O/06</span> (arkusz kalkulacyjny).</li>
+        <li><strong>Załącznik 1b</strong> — szczegółowy wykaz ilościowy materiałów eksploatacyjnych do pozycji <span class="mono">G/10</span>.</li>
+        <li><strong>Załącznik 2</strong> — rzut pracowni z podziałem na strefy funkcjonalne oraz wskazaniem punktów instalacyjnych.</li>
+        <li><strong>Załącznik 3</strong> — wzór protokołu odbioru jakościowo-ilościowego.</li>
+        <li><strong>Załącznik 4</strong> — notatka z rozeznania rynku i ustalenia wartości zamówienia (dokument wewnętrzny zamawiającego).</li>
+        <li><strong>Załącznik 5</strong> — wzór zestawienia porównawczego parametrów dla wykonawców powołujących się na równoważność.</li>
+      </ul>
+
+      <div class="podpisy">
+        <div>Opracował — data i podpis</div>
+        <div>Sprawdził pod względem formalnoprawnym — data i podpis</div>
+        <div>Zatwierdził — kierownik zamawiającego</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="stopka">
+    <p><strong>OPZ / ŚDS-ABCD / PW-01</strong> — Opis przedmiotu zamówienia na wyposażenie pracowni wielofunkcyjnej Środowiskowego Domu Samopomocy typu ABCD. Wzorzec dokumentacji przetargowej dla jednostki samorządu terytorialnego.</p>
+    <p>Dokument ma charakter roboczy i wymaga adaptacji do warunków konkretnego postępowania zgodnie z <a href="#s16">§ 16</a>. Nie stanowi porady prawnej.</p>
+  </footer>
+
+</div>
